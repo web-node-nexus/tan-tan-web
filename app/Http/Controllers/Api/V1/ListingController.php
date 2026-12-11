@@ -47,12 +47,16 @@ class ListingController extends Controller
     {
         $this->authorize('view', $listing);
 
-        $listing->load(['category', 'city.state', 'area', 'images', 'user', 'favourites']);
         $viewer = $request->user('sanctum') ?? auth('sanctum')->user();
+        $with = ['category', 'city.state', 'area', 'images', 'user'];
+        if ($viewer) {
+            $with['favourites'] = fn ($q) => $q->where('user_id', $viewer->id);
+        }
+        $listing->load($with);
         $this->listings->incrementViews($listing, $viewer);
 
         return ApiResponse::success(
-            (new ListingResource($listing->fresh(['category', 'city.state', 'area', 'images', 'user', 'favourites'])))->resolve(),
+            (new ListingResource($listing->fresh($with)))->resolve(),
             __('api.listings.show_ok'),
         );
     }

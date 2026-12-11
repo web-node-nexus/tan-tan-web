@@ -15,9 +15,12 @@ class ListingResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        $user = $request->user();
+        // Public listing routes have no auth middleware — resolve Sanctum bearer token explicitly.
+        $user = $request->user('sanctum') ?? $request->user() ?? auth('sanctum')->user();
         $isFavourited = false;
-        if ($user && $this->relationLoaded('favourites')) {
+        if (isset($this->favourited_by_viewer)) {
+            $isFavourited = (bool) $this->favourited_by_viewer;
+        } elseif ($user && $this->relationLoaded('favourites')) {
             $isFavourited = $this->favourites->contains('user_id', $user->id);
         }
 

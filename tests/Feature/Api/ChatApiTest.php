@@ -69,7 +69,36 @@ class ChatApiTest extends TestCase
 
         $this->getJson('/api/v1/me/favourites')
             ->assertOk()
-            ->assertJsonPath('data.0.id', $listing->id);
+            ->assertJsonPath('data.0.id', $listing->id)
+            ->assertJsonPath('data.0.is_favourited', true);
+    }
+
+    public function test_bearer_token_shows_favourited_on_public_listing_routes(): void
+    {
+        [$listing] = $this->seedListing();
+        $user = User::factory()->create(['phone' => '9000000004']);
+        $token = $user->createToken('mobile')->plainTextToken;
+
+        $this->withToken($token)
+            ->postJson("/api/v1/listings/{$listing->id}/favourite")
+            ->assertOk()
+            ->assertJsonPath('data.is_favourited', true);
+
+        $this->withToken($token)
+            ->getJson("/api/v1/listings/{$listing->id}")
+            ->assertOk()
+            ->assertJsonPath('data.is_favourited', true);
+
+        $this->withToken($token)
+            ->getJson('/api/v1/listings')
+            ->assertOk()
+            ->assertJsonPath('data.0.is_favourited', true);
+
+        $this->withToken($token)
+            ->getJson('/api/v1/me/favourites')
+            ->assertOk()
+            ->assertJsonPath('data.0.id', $listing->id)
+            ->assertJsonPath('data.0.is_favourited', true);
     }
 
     /**

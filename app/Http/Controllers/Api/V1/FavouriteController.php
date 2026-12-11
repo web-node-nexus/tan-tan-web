@@ -13,12 +13,15 @@ class FavouriteController extends Controller
 {
     public function index(Request $request): JsonResponse
     {
+        $userId = (int) $request->user()->id;
         $ids = $request->user()->favourites()->pluck('listing_id');
         $page = Listing::query()
             ->with(['category', 'city.state', 'images', 'user:id,name,is_verified'])
-            ->with(['favourites' => fn ($q) => $q->where('user_id', $request->user()->id)])
+            ->with(['favourites' => fn ($q) => $q->where('user_id', $userId)])
+            ->withExists([
+                'favourites as favourited_by_viewer' => fn ($q) => $q->where('user_id', $userId),
+            ])
             ->whereIn('id', $ids)
-            ->active()
             ->latest('published_at')
             ->paginate((int) $request->integer('per_page', 20));
 

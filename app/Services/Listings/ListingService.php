@@ -35,6 +35,13 @@ final class ListingService
             ->active()
             ->latest('published_at');
 
+        if (! empty($filters['user_id'])) {
+            $viewerId = (int) $filters['user_id'];
+            $query->withExists([
+                'favourites as favourited_by_viewer' => fn ($q) => $q->where('user_id', $viewerId),
+            ]);
+        }
+
         $textGroups = [];
         if (! empty($filters['q'])) {
             $textGroups = app(SearchText::class)->groups((string) $filters['q']);
