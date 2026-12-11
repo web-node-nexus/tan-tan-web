@@ -3,7 +3,7 @@
 @section('content')
     @include('partials.page-hero', [
         'heading' => 'Safety tips for buyers & sellers',
-        'lead' => 'Most Tan Tan deals are ordinary neighbourhood trades. This guide is long on purpose — so you recognise scam patterns early, meet safely, and know how Tan Tan’s report/block tools fit into the flow. Tan Tan staff will never ask for your OTP in chat.',
+        'lead' => 'Most Apun deals are ordinary neighbourhood trades. This guide is long on purpose — so you recognise scam patterns early, meet safely, and know how Apun’s report/block tools fit into the flow. Apun staff will never ask for your OTP in chat.',
         'image' => 'images/site/hero-safe.jpg',
         'actions' => '<a href="'.route('site.contact').'" class="btn-primary">Report a concern</a><a href="'.route('site.faq').'" class="btn-ghost">Safety FAQ</a><a href="'.route('site.how').'" class="btn-secondary">How chat works</a>',
         'meta' => '<span class="stat-pill">Phone masked by default</span><span class="stat-pill">Report + block</span><span class="stat-pill">Chat safety banner</span>',
@@ -15,7 +15,7 @@
                 <p class="text-[11px] font-bold uppercase tracking-wider text-warning-500">Golden rules</p>
                 <ul class="mt-2 space-y-1.5 text-sm leading-relaxed text-white/85">
                     <li>1. Never share OTPs, UPI PINs, net-banking passwords, or “verify payment” links.</li>
-                    <li>2. Prefer Tan Tan chat until you are ready to meet — do not rush off-platform.</li>
+                    <li>2. Prefer Apun chat until you are ready to meet — do not rush off-platform.</li>
                     <li>3. Inspect high-value items in person before paying. No courier advances to strangers.</li>
                     <li>4. If you feel unsafe, leave immediately and contact local authorities; then report in-app.</li>
                 </ul>
@@ -40,7 +40,7 @@
                     <p><strong class="text-ink-800">Keep phone private by default.</strong> Chat first. Enable Show phone only when you are comfortable with calls/WhatsApp. You can turn it off again anytime in Settings → Privacy.</p>
                     <p><strong class="text-ink-800">Control the meetup.</strong> Suggest public spots near you. Do not invite strangers home for a first meeting if you feel unsure. For high-value items, meet where CCTV is common.</p>
                     <p><strong class="text-ink-800">Confirm money before handover.</strong> Watch the credit land in your bank/UPI app. Fake SMS and edited screenshots are common. Beware buyers who insist on odd payment apps or gift cards.</p>
-                    <p><strong class="text-ink-800">Protect identity documents.</strong> Never send Aadhaar/PAN photos “for verification”. Tan Tan will not ask for those in chat. After a sale, mark the ad Sold so you stop getting messages.</p>
+                    <p><strong class="text-ink-800">Protect identity documents.</strong> Never send Aadhaar/PAN photos “for verification”. Apun will not ask for those in chat. After a sale, mark the ad Sold so you stop getting messages.</p>
                     <p><strong class="text-ink-800">Use Block + Report.</strong> Harassment, threats, phishing links, or pressure to move to unknown apps should be blocked and reported with a reason so moderators can act.</p>
                 </div>
             </div>
@@ -55,9 +55,9 @@
                 @foreach ([
                     ['Fake payment screenshots', 'Buyer shows a “successful” UPI image but money never arrives. Always verify in your own app.'],
                     ['Overpayment & refund', 'Buyer “accidentally” pays extra and asks you to return the difference. Refuse — classic fraud.'],
-                    ['Phishing / fake verify pages', 'Links that look like Tan Tan or bank pages asking for OTP. Stay in the official app.'],
+                    ['Phishing / fake verify pages', 'Links that look like Apun or bank pages asking for OTP. Stay in the official app.'],
                     ['Courier + advance', 'Pay a booking amount for an item you have not seen, shipped by a “trusted courier”. Walk away.'],
-                    ['Off-app pressure', 'Urgent “only Telegram / only this link” before inspection. Legitimate buyers can continue in Tan Tan chat.'],
+                    ['Off-app pressure', 'Urgent “only Telegram / only this link” before inspection. Legitimate buyers can continue in Apun chat.'],
                     ['Clone / stolen photos', 'Same images across cities. Ask for a timestamped photo with today’s handwritten note.'],
                     ['Remote job pivot', 'Listing chat turns into work-from-home or lottery fees. Report and block.'],
                     ['KYC harvesting', 'Requests for Aadhaar/PAN/selfie “to unlock payment”. Never send.'],
@@ -77,7 +77,7 @@
             <h2 class="section-title text-ink-900">Category-specific notes</h2>
             <p><strong class="text-ink-800">Vehicles:</strong> Check RC, insurance, service history; prefer a cold start; never transfer full amount before seeing the vehicle. Meet at RTO-adjacent or busy service areas when possible.</p>
             <p><strong class="text-ink-800">Phones & laptops:</strong> Verify IMEI/serial, activation locks, factory reset, and that chargers are original. Run call/camera/mic tests on the spot.</p>
-            <p><strong class="text-ink-800">Property:</strong> Never pay token amounts to unknown people before visiting. Verify ownership/brokerage paperwork offline. Tan Tan does not hold rent deposits.</p>
+            <p><strong class="text-ink-800">Property:</strong> Never pay token amounts to unknown people before visiting. Verify ownership/brokerage paperwork offline. Apun does not hold rent deposits.</p>
             <p><strong class="text-ink-800">Jobs:</strong> Never pay a registration fee for a job offer. Interview in known offices or verified video calls. Report fee-for-job scams.</p>
             <p><strong class="text-ink-800">Pets:</strong> Follow local welfare laws; ask for vaccination records; report illegal wildlife trade.</p>
         </div>
@@ -92,13 +92,13 @@
                     <li>Inspect the item before unlocking UPI or handing cash.</li>
                     <li>For phones: IMEI, locks, call/camera test; for vehicles: RC + cold start.</li>
                     <li>For rentals: never pay deposit before viewing; verify who collects money.</li>
-                    <li>Keep Tan Tan chat open with the agreed price written clearly.</li>
+                    <li>Keep Apun chat open with the agreed price written clearly.</li>
                     <li>Walk away from pressure, “courier COD”, or “pay advance for hold”.</li>
                     <li>If something feels wrong, leave — report later with screenshots.</li>
                 </ul>
             </div>
             <div class="dense-prose space-y-3 text-sm leading-relaxed text-ink-500">
-                <h2 class="section-title text-ink-900">What Tan Tan will / will not do</h2>
+                <h2 class="section-title text-ink-900">What Apun will / will not do</h2>
                 <p><strong class="text-ink-800">We will:</strong> mask phones by default, take reports seriously, hide repeatedly flagged ads, moderate prohibited items, and help with account access / package activation issues.</p>
                 <p><strong class="text-ink-800">We will not:</strong> reverse cash or UPI you sent directly to another person, send a courier to inspect items for you, or guarantee that every verified-looking profile is perfect. Your judgement at meetup still matters.</p>
                 <p>Read <a href="{{ route('site.buyers') }}" class="font-semibold text-primary-500">Buyer’s guide</a>, <a href="{{ route('site.sellers') }}" class="font-semibold text-primary-500">Seller’s playbook</a>, and <a href="{{ route('site.terms') }}" class="font-semibold text-primary-500">Terms</a> alongside this page.</p>
@@ -108,7 +108,7 @@
 
     <section class="section">
         <div class="site-container">
-            <h2 class="section-title mb-3">How Tan Tan helps inside the product</h2>
+            <h2 class="section-title mb-3">How Apun helps inside the product</h2>
             <div class="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
                 @foreach ([
                     'Safety tips card on listing detail',
@@ -127,7 +127,7 @@
             <p class="mt-4 text-sm leading-relaxed text-ink-500">
                 Keep chat screenshots if something goes wrong. Email <a href="mailto:support@tantan.app" class="font-semibold text-primary-500">support@tantan.app</a> or use
                 <a href="{{ route('site.contact') }}" class="font-semibold text-primary-500">Contact</a>.
-                For emergencies, call local police / helplines first — then inform Tan Tan.
+                For emergencies, call local police / helplines first — then inform Apun.
             </p>
         </div>
     </section>

@@ -10,7 +10,7 @@
 @section('content')
     @include('partials.page-hero', [
         'heading' => 'Frequently asked questions',
-        'lead' => 'Deep answers for real Tan Tan usage in Indian cities — accounts, posting, photos, chat, offers, safety, packages, privacy and troubleshooting. Not one-line stubs.',
+        'lead' => 'Deep answers for real Apun usage in Indian cities — accounts, posting, photos, chat, offers, safety, packages, privacy and troubleshooting. Not one-line stubs.',
         'image' => 'images/site/hero-chat.jpg',
         'imageCaption' => 'Ask here first — then Contact with listing ID if you still need a human',
         'actions' => '<a href="'.route('site.contact').'" class="btn-primary">Contact support</a><a href="'.route('site.safety').'" class="btn-ghost">Safety tips</a><a href="'.route('site.how').'" class="btn-secondary">How it works</a>',
@@ -243,7 +243,7 @@
             <div class="panel">
                 <h2 class="text-base font-bold text-ink-900">Prefer the app?</h2>
                 <p class="mt-2 text-sm leading-relaxed text-ink-500">
-                    Profile → Help & Support keeps your account context attached. Download Tan Tan for posting, chat and payments — this site stays the long-form knowledge base.
+                    Profile → Help & Support keeps your account context attached. Download Apun for posting, chat and payments — this site stays the long-form knowledge base.
                 </p>
                 <a href="{{ route('site.download') }}" class="mt-3 inline-flex text-sm font-semibold text-primary-500">Get the app →</a>
             </div>

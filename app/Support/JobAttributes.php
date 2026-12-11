@@ -12,7 +12,50 @@ final class JobAttributes
      */
     public static function rules(?Category $category): array
     {
-        return match ($category?->slug) {
+        $rules = self::baseRules($category?->slug);
+        if (! str_starts_with((string) $category?->slug, 'job-')) {
+            return $rules;
+        }
+        $common = [
+            'company_name' => ['nullable', 'string', 'max:60'],
+            'benefits' => ['nullable', 'array'],
+            'benefits.*' => ['string', Rule::in(['pf', 'insurance', 'food', 'travel', 'accommodation', 'bonus'])],
+            'timing' => ['nullable', 'string', 'max:40'],
+        ];
+        foreach ($common as $key => $rule) {
+            $rules['attributes.'.$key] ??= $rule;
+        }
+
+        return $rules;
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private static function baseRules(?string $slug): array
+    {
+        $generic = [
+            'experience' => ['required', Rule::in(['fresher', '1_2', '3_5', '5_plus'])],
+            'openings' => ['required', 'integer', 'min:1', 'max:50'],
+        ];
+
+        return match ($slug) {
+            'job-delivery' => self::wrap($generic + [
+                'own_bike' => ['nullable', 'boolean'],
+                'licence' => ['nullable', 'boolean'],
+            ]),
+            'job-driver' => self::wrap($generic + [
+                'licence_type' => ['required', Rule::in(['lmv', 'hmv', 'two_wheeler'])],
+                'duty' => ['nullable', Rule::in(['local', 'outstation'])],
+            ]),
+            'job-it' => self::wrap($generic + [
+                'work_mode' => ['required', Rule::in(['office', 'remote', 'hybrid'])],
+                'skills' => ['nullable', 'string', 'max:80'],
+            ]),
+            'job-teacher' => self::wrap($generic + [
+                'teach_level' => ['required', Rule::in(['primary', 'secondary', 'senior', 'college', 'coaching'])],
+                'subject_name' => ['nullable', 'string', 'max:40'],
+            ]),
             'job-full-time' => self::wrap([
                 'experience' => ['required', Rule::in(['fresher', '1_2', '3_5', '5_plus'])],
                 'work_mode' => ['required', Rule::in(['office', 'remote', 'hybrid'])],
@@ -84,6 +127,10 @@ final class JobAttributes
             'job-sales' => ['sales_type' => 'field', 'incentive' => true, 'experience' => 'fresher', 'target' => 'monthly'],
             'job-marketing' => ['channels' => ['social', 'content'], 'work_mode' => 'hybrid', 'experience' => '1_2'],
             'job-other' => ['workplace' => 'shop', 'shift' => 'day', 'openings' => 1],
+            'job-delivery' => ['experience' => 'fresher', 'openings' => 5, 'own_bike' => true, 'benefits' => ['travel']],
+            'job-driver' => ['experience' => '3_5', 'openings' => 1, 'licence_type' => 'lmv', 'duty' => 'local'],
+            'job-it' => ['experience' => '1_2', 'openings' => 2, 'work_mode' => 'hybrid', 'skills' => 'Laravel, React'],
+            'job-teacher' => ['experience' => '1_2', 'openings' => 1, 'teach_level' => 'secondary', 'subject_name' => 'Maths', 'company_name' => 'Bright Kids School'],
         ];
     }
 

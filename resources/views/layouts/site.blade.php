@@ -3,15 +3,15 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="{{ $description ?? 'Tan Tan — buy, sell and rent near you.' }}">
-    <meta property="og:title" content="{{ ($title ?? 'Tan Tan') }} · tantan">
+    <meta name="description" content="{{ $description ?? 'Apun — buy, sell and rent near you.' }}">
+    <meta property="og:title" content="{{ ($title ?? 'Apun') }} · Apun">
     <meta property="og:description" content="{{ $description ?? 'Buy, sell and rent near you.' }}">
     <meta property="og:type" content="website">
     <meta name="theme-color" content="#0B1F3A">
     <meta property="og:image" content="{{ asset('images/brand/og.jpg') }}">
     <link rel="icon" type="image/png" href="{{ asset('images/brand/favicon.png') }}">
     <link rel="apple-touch-icon" href="{{ asset('images/brand/logo-320.png') }}">
-    <title>{{ isset($title) ? $title.' · TANTAN' : 'TANTAN — Buy · Sell · Discover' }}</title>
+    <title>{{ isset($title) ? $title.' · APUN' : 'APUN — Buy · Sell · Discover' }}</title>
     @fonts
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -34,16 +34,16 @@
         :class="scrolled ? 'border-b border-line/80 bg-canvas/85 shadow-[var(--shadow-e1)] backdrop-blur-xl' : 'border-b border-transparent bg-canvas/60 backdrop-blur-md'"
     >
         <div class="site-container flex h-[4.25rem] items-center justify-between">
-            <a href="{{ route('site.home') }}" class="inline-flex items-center gap-2.5 transition duration-300 hover:opacity-90" aria-label="TANTAN home">
+            <a href="{{ route('site.home') }}" class="inline-flex items-center gap-2.5 transition duration-300 hover:opacity-90" aria-label="APUN home">
                 <img
                     src="{{ asset('images/brand/logo-320.png') }}"
-                    alt="TANTAN"
+                    alt="APUN"
                     width="40"
                     height="40"
                     class="h-10 w-10 object-contain"
                 />
                 <span class="flex flex-col leading-none">
-                    <span class="text-[1.05rem] font-extrabold tracking-[0.04em] text-[#0B1F3A]">TANTAN</span>
+                    <span class="text-[1.05rem] font-extrabold tracking-[0.04em] text-[#0B1F3A]">APUN</span>
                     <span class="mt-0.5 text-[0.58rem] font-semibold uppercase tracking-[0.18em] text-ink-400">Buy · Sell · Discover</span>
                 </span>
             </a>
@@ -123,9 +123,9 @@
         <div class="site-container grid gap-12 py-10 md:grid-cols-2 lg:grid-cols-12">
             <div class="lg:col-span-5">
                 <a href="{{ route('site.home') }}" class="inline-flex items-center gap-3">
-                    <img src="{{ asset('images/brand/logo-320.png') }}" alt="TANTAN" width="52" height="52" class="h-13 w-13 h-[52px] w-[52px] object-contain" />
+                    <img src="{{ asset('images/brand/logo-320.png') }}" alt="APUN" width="52" height="52" class="h-13 w-13 h-[52px] w-[52px] object-contain" />
                     <span>
-                        <span class="block text-xl font-extrabold tracking-[0.06em] text-[#0B1F3A]">TANTAN</span>
+                        <span class="block text-xl font-extrabold tracking-[0.06em] text-[#0B1F3A]">APUN</span>
                         <span class="mt-0.5 block text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-ink-400">Buy · Sell · Discover</span>
                     </span>
                 </a>
@@ -164,12 +164,12 @@
             <div class="lg:col-span-3">
                 <p class="text-xs font-semibold uppercase tracking-[0.14em] text-ink-400">Get the app</p>
                 <p class="mt-4 text-sm leading-relaxed text-ink-500">Post your first free ad in minutes. Chat safely. Sell locally.</p>
-                <a href="{{ route('site.download') }}" class="btn-primary mt-5 !min-h-11 !px-4 !text-sm">Download Tan Tan</a>
+                <a href="{{ route('site.download') }}" class="btn-primary mt-5 !min-h-11 !px-4 !text-sm">Download Apun</a>
             </div>
         </div>
         <div class="border-t border-line">
             <p class="site-container py-5 text-xs text-ink-400">
-                © {{ date('Y') }} Tan Tan. All rights reserved. Prices in Indian Rupees (₹).
+                © {{ date('Y') }} Apun. All rights reserved. Prices in Indian Rupees (₹).
             </p>
         </div>
     </footer>

@@ -3,7 +3,7 @@
 @section('content')
     @include('partials.page-hero', [
         'heading' => 'The complete buyer’s guide',
-        'lead' => 'How to search, filter, evaluate sellers, make offers, meet safely and avoid the usual classifieds traps — written as a practical guide you can follow on Tan Tan.',
+        'lead' => 'How to search, filter, evaluate sellers, make offers, meet safely and avoid the usual classifieds traps — written as a practical guide you can follow on Apun.',
         'image' => 'images/listings/macbook.jpg',
         'actions' => '<a href="'.route('site.download').'" class="btn-primary">Start browsing</a><a href="'.route('site.safety').'" class="btn-secondary">Safety tips</a><a href="'.route('site.categories').'" class="btn-ghost">Categories</a>',
     ])
@@ -28,7 +28,7 @@
                     ['Condition', 'New / like new / used — match your risk tolerance.'],
                     ['Posted date', 'Fresh ads often mean sellers still have the item.'],
                     ['Sort', 'Relevance, newest, price low/high — switch after filtering.'],
-                    ['Category fields', 'Fuel, km, BHK, storage, furnished… this is where Tan Tan beats generic search.'],
+                    ['Category fields', 'Fuel, km, BHK, storage, furnished… this is where Apun beats generic search.'],
                 ] as $f)
                     <div class="rounded-lg bg-canvas p-3 ring-1 ring-line">
                         <h3 class="text-sm font-bold text-ink-900">{{ $f[0] }}</h3>
@@ -52,7 +52,7 @@
         <div class="site-container dense-prose space-y-3 text-sm leading-relaxed text-ink-500">
             <h2 class="section-title text-ink-900">Chat & Make Offer</h2>
             <p>Start with a specific question and a realistic offer. Example: “Is the battery health above 85%? I can do ₹40,000 and meet Sunday afternoon in Andheri.” That beats “lowest?” ten times out of ten.</p>
-            <p>Use Make Offer so the number is structured in the thread. Share a bit of scheduling flexibility. Ask for a short video if photos are ambiguous. Keep the conversation in Tan Tan until you agree to meet — safety banners exist for a reason.</p>
+            <p>Use Make Offer so the number is structured in the thread. Share a bit of scheduling flexibility. Ask for a short video if photos are ambiguous. Keep the conversation in Apun until you agree to meet — safety banners exist for a reason.</p>
             <p>Call/WhatsApp buttons appear only if the seller enabled Show phone. Even then, you do not have to call; chat is enough for many deals.</p>
         </div>
     </section>
@@ -82,7 +82,7 @@
 
     @include('partials.cta-band', [
         'heading' => 'Start with a saved search',
-        'text' => 'Download Tan Tan, set your area, and favourite the first three options worth comparing.',
+        'text' => 'Download Apun, set your area, and favourite the first three options worth comparing.',
         'secondaryHref' => route('site.faq'),
         'secondaryLabel' => 'Buyer FAQ',
     ])

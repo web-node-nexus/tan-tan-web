@@ -5,6 +5,7 @@ namespace Tests\Feature\Api;
 use App\Models\Category;
 use App\Models\User;
 use App\Support\ServiceAttributes;
+use Database\Seeders\CatalogSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laravel\Sanctum\Sanctum;
 use Tests\TestCase;
@@ -15,6 +16,7 @@ class ServiceAttributeApiTest extends TestCase
 
     public function test_each_local_service_stores_its_own_fields(): void
     {
+        $this->seed(CatalogSeeder::class);
         foreach (ServiceAttributes::examples() as $slug => $attributes) {
             $category = Category::query()->where('slug', $slug)->firstOrFail();
             $user = User::factory()->create();

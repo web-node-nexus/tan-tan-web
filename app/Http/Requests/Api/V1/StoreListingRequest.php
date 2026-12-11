@@ -54,7 +54,7 @@ class StoreListingRequest extends FormRequest
             'status' => ['nullable', Rule::in(['draft', 'active', 'pending'])],
             'payment_id' => ['nullable', 'integer', 'exists:listing_payments,id'],
             'video' => ['nullable', 'file', 'mimetypes:video/mp4,video/quicktime,video/webm', 'max:30720'],
-            'images' => ['nullable', 'array', 'max:8'],
+            'images' => ['nullable', 'array', 'max:12'],
             'images.*' => ['image', 'mimes:jpeg,jpg,png,webp', 'max:5120'],
         ];
     }

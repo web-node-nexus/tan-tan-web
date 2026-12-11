@@ -15,7 +15,7 @@ final class FaqCopy
     public static function popular(): array
     {
         return [
-            ['q' => 'Is Tan Tan free to download and use?', 'topic' => 'Getting started'],
+            ['q' => 'Is Apun free to download and use?', 'topic' => 'Getting started'],
             ['q' => 'Do I need two accounts — one to buy and one to sell?', 'topic' => 'Getting started'],
             ['q' => 'How does the Post Ad flow work?', 'topic' => 'Posting ads'],
             ['q' => 'Why can’t I see the seller’s phone number?', 'topic' => 'Chat & offers'],
@@ -33,20 +33,20 @@ final class FaqCopy
     {
         return [
             'Getting started' => [
-                'intro' => 'New to Tan Tan? Start here. These answers cover what the product is, what is free, how onboarding works, and how the public website relates to the mobile app.',
+                'intro' => 'New to Apun? Start here. These answers cover what the product is, what is free, how onboarding works, and how the public website relates to the mobile app.',
                 'items' => [
                     [
-                        'q' => 'What is Tan Tan in one paragraph?',
+                        'q' => 'What is Apun in one paragraph?',
                         'a' => [
-                            'Tan Tan is a photo-first classifieds marketplace for Indian neighbourhoods. One mobile account lets you browse nearby deals, favourite items, chat with sellers, make structured offers, and also post your own ads — furniture, phones, scooters, rentals, jobs, local services and more.',
+                            'Apun is a photo-first classifieds marketplace for Indian neighbourhoods. One mobile account lets you browse nearby deals, favourite items, chat with sellers, make structured offers, and also post your own ads — furniture, phones, scooters, rentals, jobs, local services and more.',
                             'The public website (this site) explains the product, safety, packages and legal policies. Posting, chatting and paying for boosts happen in the Android/iOS app so camera, maps, push notifications and secure storage work properly.',
                         ],
                     ],
                     [
-                        'q' => 'Is Tan Tan free to download and use?',
+                        'q' => 'Is Apun free to download and use?',
                         'a' => [
                             'Yes for core use. Downloading, creating an account, browsing listings, favouriting, chatting, making offers, and posting within your free monthly ad limit are free. There is no subscription required to keep a normal personal account active.',
-                            'You only pay if you choose an optional visibility package (Bump, Featured, Top Ad), a seasonal bundle, or an extra-ad limit pack. Payment for the goods themselves (the phone, sofa, scooter) always happens between you and the other person offline — Tan Tan is not the merchant of that sale.',
+                            'You only pay if you choose an optional visibility package (Bump, Featured, Top Ad), a seasonal bundle, or an extra-ad limit pack. Payment for the goods themselves (the phone, sofa, scooter) always happens between you and the other person offline — Apun is not the merchant of that sale.',
                         ],
                         'bullets' => [
                             'Free: browse, chat, post within limits',
@@ -57,7 +57,7 @@ final class FaqCopy
                     [
                         'q' => 'Do I need two accounts — one to buy and one to sell?',
                         'a' => [
-                            'No. Every Tan Tan account is both buyer and seller by design. You can favourite a fridge in the morning and post your old scooter in the evening from the same profile and the same chat inbox.',
+                            'No. Every Apun account is both buyer and seller by design. You can favourite a fridge in the morning and post your old scooter in the evening from the same profile and the same chat inbox.',
                             'Favourites, My Ads, chats, offers, reviews and settings all live under one login. Creating a second account just to “look like a buyer” usually backfires for trust and can violate the Terms if used to evade limits or bans.',
                         ],
                     ],
@@ -81,7 +81,7 @@ final class FaqCopy
                         ],
                     ],
                     [
-                        'q' => 'Can I use Tan Tan in Hindi?',
+                        'q' => 'Can I use Apun in Hindi?',
                         'a' => [
                             'Yes. Choose हिन्दी on onboarding or later in Profile → Settings → Language. UI strings, many system messages and relative times follow your locale.',
                             'Devanagari uses a dedicated font stack so Hindi does not look cramped on small screens. Listing titles and descriptions stay in whatever language you type — write in the language your neighbourhood actually reads.',
@@ -95,7 +95,7 @@ final class FaqCopy
                         ],
                     ],
                     [
-                        'q' => 'Does Tan Tan work on low-end Android phones?',
+                        'q' => 'Does Apun work on low-end Android phones?',
                         'a' => [
                             'That is a design goal. We target smooth scrolling, compressed image uploads, restrained animation, and readable type on mid-range and lower-end devices common in India.',
                             'A development or store build is recommended for full native features (maps, secure storage, payments). Extremely old OS versions may drop support over time — check the store listing for the minimum Android/iOS version at launch.',
@@ -104,7 +104,7 @@ final class FaqCopy
                     [
                         'q' => 'Do I need internet all the time?',
                         'a' => [
-                            'Browsing new ads, chat, publishing and payments need a connection. Some recently viewed content may cache briefly, but Tan Tan is not a fully offline marketplace.',
+                            'Browsing new ads, chat, publishing and payments need a connection. Some recently viewed content may cache briefly, but Apun is not a fully offline marketplace.',
                             'If a publish fails mid-upload, retry on stable Wi‑Fi. Prefer Wi‑Fi for large photo sets. Failed package payments do not activate boosts — check your UPI/bank app and retry.',
                         ],
                     ],
@@ -138,7 +138,7 @@ final class FaqCopy
                     [
                         'q' => 'What is a verified badge?',
                         'a' => [
-                            'A trust signal managed by Tan Tan after checks configured by the admin team (for example phone strength or other reviews). It is visible on profiles and listing seller cards when awarded.',
+                            'A trust signal managed by Apun after checks configured by the admin team (for example phone strength or other reviews). It is visible on profiles and listing seller cards when awarded.',
                             'It is not a guarantee of a perfect deal. Still inspect items, meet in public, and follow Safety tips. Text that says “VERIFIED DEALER” in a description is meaningless if the official badge is missing.',
                         ],
                     ],
@@ -146,7 +146,7 @@ final class FaqCopy
                         'q' => 'I lost my phone / SIM — how do I recover the account?',
                         'a' => [
                             'If you still have Google/email login linked, sign in that way and update your phone when possible. If OTP to the old SIM is the only method, email support@tantan.app with proof of ownership (name, old number, city, recent listing titles, invoice IDs).',
-                            'We may ask clarifying questions before moving the account. Never share OTPs with anyone claiming to be “Tan Tan recovery” on WhatsApp — official support will not ask you to forward OTPs to strangers.',
+                            'We may ask clarifying questions before moving the account. Never share OTPs with anyone claiming to be “Apun recovery” on WhatsApp — official support will not ask you to forward OTPs to strangers.',
                         ],
                     ],
                     [
@@ -186,7 +186,7 @@ final class FaqCopy
                         'q' => 'What am I allowed to sell?',
                         'a' => [
                             'Legal personal and household goods, vehicles, property/rentals where permitted, electronics, furniture, fashion, books, hobbies, kids’ items, and local services/jobs.',
-                            'Prohibited examples: illegal drugs, weapons, explosives, stolen goods, counterfeits, wildlife violations, sexual content involving minors, and anything banned under Indian law or Tan Tan policies. When unsure, read Safety tips / Terms or ask support before posting.',
+                            'Prohibited examples: illegal drugs, weapons, explosives, stolen goods, counterfeits, wildlife violations, sexual content involving minors, and anything banned under Indian law or Apun policies. When unsure, read Safety tips / Terms or ask support before posting.',
                         ],
                     ],
                     [
@@ -270,7 +270,7 @@ final class FaqCopy
                         ],
                     ],
                     [
-                        'q' => 'What if I sold the item outside Tan Tan?',
+                        'q' => 'What if I sold the item outside Apun?',
                         'a' => [
                             'Mark the ad Sold (or delete it) so you stop receiving chats. Reply once to open threads that the item is gone — then mark sold.',
                             'Leaving sold inventory Active hurts your reputation signals over time and trains buyers to distrust “available” labels on your profile.',
@@ -318,7 +318,7 @@ final class FaqCopy
                     [
                         'q' => 'Who pays for transport or delivery?',
                         'a' => [
-                            'Tan Tan does not run a courier for user-to-user goods. Agree in chat who travels, who arranges a tempo, and whether the price is “as is, pickup only”.',
+                            'Apun does not run a courier for user-to-user goods. Agree in chat who travels, who arranges a tempo, and whether the price is “as is, pickup only”.',
                             'Put the agreement in chat so both sides remember. Be wary of sellers who insist on advance courier payment to a personal UPI before you have seen the item.',
                         ],
                     ],
@@ -332,7 +332,7 @@ final class FaqCopy
                     [
                         'q' => 'Can I ask for a video call before visiting?',
                         'a' => [
-                            'Yes — many serious sellers will show the item live (screen on, engine start, room walkthrough). Ask politely in Tan Tan chat.',
+                            'Yes — many serious sellers will show the item live (screen on, engine start, room walkthrough). Ask politely in Apun chat.',
                             'Refusal alone is not always a scam (some people are busy or camera-shy). Refusal plus pressure to pay an advance is a strong red flag.',
                         ],
                     ],
@@ -346,28 +346,28 @@ final class FaqCopy
                         'q' => 'Is chat realtime?',
                         'a' => [
                             'Yes. Threads support text, images, unread counts and typing indicators. Offers appear as structured chips so price negotiation stays readable.',
-                            'Keep early negotiation in Tan Tan when possible. That history helps if you later report abuse. Push notifications alert you to new messages when enabled.',
+                            'Keep early negotiation in Apun when possible. That history helps if you later report abuse. Push notifications alert you to new messages when enabled.',
                         ],
                     ],
                     [
                         'q' => 'What is Make Offer?',
                         'a' => [
                             'A structured way to propose a price inside chat. Sellers can accept, decline or counter without losing the message timeline.',
-                            'It reduces endless “last price?” spam and creates a clearer record of what was agreed if a dispute about the number appears later. It does not make Tan Tan a party to the sale or a payment guarantor.',
+                            'It reduces endless “last price?” spam and creates a clearer record of what was agreed if a dispute about the number appears later. It does not make Apun a party to the sale or a payment guarantor.',
                         ],
                     ],
                     [
                         'q' => 'Why can’t I see the seller’s phone number?',
                         'a' => [
-                            'Numbers are masked by default for privacy and spam control. You can always chat inside Tan Tan without revealing phones.',
+                            'Numbers are masked by default for privacy and spam control. You can always chat inside Apun without revealing phones.',
                             'If a seller enables Show phone, Call and WhatsApp actions appear on the listing sticky bar. Sellers: enabling this is a privacy trade-off — expect more calls, including some spam.',
                         ],
                     ],
                     [
                         'q' => 'Someone asked me to move to WhatsApp immediately',
                         'a' => [
-                            'Common pattern. Prefer keeping early negotiation in Tan Tan chat. If you eventually move, still never pay advances to strangers and still meet in public.',
-                            'Report users who only want to phish OTPs, send fake payment screenshots, or push “job registration fees”. Official Tan Tan staff will not ask for your OTP on WhatsApp.',
+                            'Common pattern. Prefer keeping early negotiation in Apun chat. If you eventually move, still never pay advances to strangers and still meet in public.',
+                            'Report users who only want to phish OTPs, send fake payment screenshots, or push “job registration fees”. Official Apun staff will not ask for your OTP on WhatsApp.',
                         ],
                     ],
                     [
@@ -388,7 +388,7 @@ final class FaqCopy
             ],
 
             'Trust & safety' => [
-                'intro' => 'Reports, blocks, scam patterns, and what Tan Tan can (and cannot) do after an offline problem. Read the full Safety tips page for deeper checklists.',
+                'intro' => 'Reports, blocks, scam patterns, and what Apun can (and cannot) do after an offline problem. Read the full Safety tips page for deeper checklists.',
                 'items' => [
                     [
                         'q' => 'How do I report a bad ad or user?',
@@ -408,7 +408,7 @@ final class FaqCopy
                         'q' => 'I think I was scammed offline — what now?',
                         'a' => [
                             'If money or goods were stolen, contact local police and keep UPI references, chat screenshots and listing URLs. Report the user/listing in-app with that evidence.',
-                            'Tan Tan can investigate account abuse and remove bad actors. We cannot reverse cash or UPI you sent directly to another person — we are not the merchant of record for user goods. Do not send more money hoping to “unlock” a refund.',
+                            'Apun can investigate account abuse and remove bad actors. We cannot reverse cash or UPI you sent directly to another person — we are not the merchant of record for user goods. Do not send more money hoping to “unlock” a refund.',
                         ],
                     ],
                     [
@@ -425,9 +425,9 @@ final class FaqCopy
                         ],
                     ],
                     [
-                        'q' => 'Does Tan Tan guarantee deals?',
+                        'q' => 'Does Apun guarantee deals?',
                         'a' => [
-                            'No. Tan Tan provides marketplace software, moderation tools and optional boosts. Offline inspection and payment choices are yours.',
+                            'No. Apun provides marketplace software, moderation tools and optional boosts. Offline inspection and payment choices are yours.',
                             'Verified badges and ratings reduce risk but never replace common sense. Follow Safety tips every time — especially for high-ticket vehicles and property.',
                         ],
                     ],
@@ -435,13 +435,13 @@ final class FaqCopy
             ],
 
             'Payments & packages' => [
-                'intro' => 'Bump, Featured, Top Ad, invoices, refunds and the difference between paying Tan Tan for visibility vs paying a seller for goods.',
+                'intro' => 'Bump, Featured, Top Ad, invoices, refunds and the difference between paying Apun for visibility vs paying a seller for goods.',
                 'items' => [
                     [
-                        'q' => 'Do I pay Tan Tan when I buy a phone from someone?',
+                        'q' => 'Do I pay Apun when I buy a phone from someone?',
                         'a' => [
-                            'No. Payment for goods is between you and the other person (cash/UPI offline). Tan Tan is not the merchant of record for that sale and does not escrow it by default.',
-                            'Separate optional payments: if you buy a Bump/Featured/Top package, you pay Tan Tan via Razorpay for visibility — not for the underlying item.',
+                            'No. Payment for goods is between you and the other person (cash/UPI offline). Apun is not the merchant of record for that sale and does not escrow it by default.',
+                            'Separate optional payments: if you buy a Bump/Featured/Top package, you pay Apun via Razorpay for visibility — not for the underlying item.',
                         ],
                     ],
                     [
@@ -467,7 +467,7 @@ final class FaqCopy
                     [
                         'q' => 'Which payment methods work?',
                         'a' => [
-                            'Razorpay-supported methods such as UPI and cards, subject to availability on your device and bank. Tan Tan does not store full card PAN/CVV.',
+                            'Razorpay-supported methods such as UPI and cards, subject to availability on your device and bank. Apun does not store full card PAN/CVV.',
                             'Failed payments do not activate boosts. Check your UPI app, retry, or try another method. Keep the payment ID for support.',
                         ],
                     ],
@@ -481,7 +481,7 @@ final class FaqCopy
                     [
                         'q' => 'Can I get a refund on a boost?',
                         'a' => [
-                            'If payment succeeded but the promotion failed to activate due to a technical error on Tan Tan’s side, contact support with the payment ID for re-apply or refund at our reasonable discretion.',
+                            'If payment succeeded but the promotion failed to activate due to a technical error on Apun’s side, contact support with the payment ID for re-apply or refund at our reasonable discretion.',
                             'Time already consumed on a live promotion is generally non-refundable. Packages are non-transferable. See Terms for full billing language.',
                         ],
                     ],
@@ -514,7 +514,7 @@ final class FaqCopy
                     [
                         'q' => 'How should I handle property / PG listings?',
                         'a' => [
-                            'Location honesty matters. Misleading pins and bait rents get moderated. Visit in person. Verify who collects deposit/rent in writing. Tan Tan does not collect rent on your behalf.',
+                            'Location honesty matters. Misleading pins and bait rents get moderated. Visit in person. Verify who collects deposit/rent in writing. Apun does not collect rent on your behalf.',
                             'Never pay a “listing unlock fee” or share OTPs for fake owner-verification links. PG deposits before viewing are a common red flag.',
                         ],
                     ],
@@ -528,14 +528,14 @@ final class FaqCopy
                     [
                         'q' => 'Are job posts allowed? What about registration fees?',
                         'a' => [
-                            'Local jobs and gigs can be listed with role, salary range and work mode fields. Tan Tan is not a payroll provider.',
+                            'Local jobs and gigs can be listed with role, salary range and work mode fields. Apun is not a payroll provider.',
                             'Never pay for a job offer. “Registration fee”, “training kit fee” or “HR verification fee” demanded before interview is a scam signal — report it.',
                         ],
                     ],
                     [
                         'q' => 'Can I list services like tutoring or repairs?',
                         'a' => [
-                            'Yes — Services category with area coverage and pricing model. Agree scope and price in Tan Tan chat before work starts. Prefer staged payments tied to milestones for larger jobs.',
+                            'Yes — Services category with area coverage and pricing model. Agree scope and price in Apun chat before work starts. Prefer staged payments tied to milestones for larger jobs.',
                             'Photos of past work help, but still verify in person for high-value electrical/plumbing work. Be clear about call-out charges in the description.',
                         ],
                     ],
@@ -556,7 +556,7 @@ final class FaqCopy
                         'q' => 'What data do you store?',
                         'a' => [
                             'Account details, listings, chat content needed to deliver the service, approximate location you choose, device tokens for push, payment identifiers for packages, and safety signals (reports/blocks).',
-                            'We do not store full card numbers on Tan Tan servers. We do not sell personal data to data brokers. Details and legal bases are in the Privacy Policy.',
+                            'We do not store full card numbers on Apun servers. We do not sell personal data to data brokers. Details and legal bases are in the Privacy Policy.',
                         ],
                     ],
                     [
@@ -592,8 +592,8 @@ final class FaqCopy
                     [
                         'q' => 'How do I turn off location or Show phone?',
                         'a' => [
-                            'Revoke location in the phone’s Settings for Tan Tan, or switch to a manual city in-app. Nearby ranking quality drops without a good location, but browsing still works.',
-                            'Show phone is a seller privacy toggle. Leave it off to keep Call/WhatsApp hidden; buyers can still chat inside Tan Tan.',
+                            'Revoke location in the phone’s Settings for Apun, or switch to a manual city in-app. Nearby ranking quality drops without a good location, but browsing still works.',
+                            'Show phone is a seller privacy toggle. Leave it off to keep Call/WhatsApp hidden; buyers can still chat inside Apun.',
                         ],
                     ],
                 ],
@@ -619,7 +619,7 @@ final class FaqCopy
                     [
                         'q' => 'Are dealers allowed?',
                         'a' => [
-                            'Local dealers who follow listing quality, disclosure and legal rules may use Tan Tan subject to limits and policies. Mass scraping, fake locations, bait ads and account farms are not allowed.',
+                            'Local dealers who follow listing quality, disclosure and legal rules may use Apun subject to limits and policies. Mass scraping, fake locations, bait ads and account farms are not allowed.',
                             'Be honest in the listing text when you are a business. Consumers deserve to know who they are meeting.',
                         ],
                     ],
@@ -658,7 +658,7 @@ final class FaqCopy
                         ],
                     ],
                     [
-                        'q' => 'Is Tan Tan available outside India?',
+                        'q' => 'Is Apun available outside India?',
                         'a' => [
                             'The product is India-first: ₹ pricing, +91 OTP, local categories, Razorpay rails. Cross-border shipping and foreign numbers are outside the current design.',
                             'If you browse from abroad, you do so on your own initiative; policies still assume Indian neighbourhood trade.',

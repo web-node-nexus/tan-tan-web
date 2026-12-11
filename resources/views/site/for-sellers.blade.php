@@ -3,7 +3,7 @@
 @section('content')
     @include('partials.page-hero', [
         'heading' => 'The complete seller’s playbook',
-        'lead' => 'How to photograph, price, write, post, reply, boost and close — so you attract serious buyers instead of endless “still available?” spam. Built around Tan Tan’s 4-step Post Ad flow and My Ads insights.',
+        'lead' => 'How to photograph, price, write, post, reply, boost and close — so you attract serious buyers instead of endless “still available?” spam. Built around Apun’s 4-step Post Ad flow and My Ads insights.',
         'image' => 'images/site/hero-sell.jpg',
         'actions' => '<a href="'.route('site.download').'" class="btn-primary">Post an ad</a><a href="'.route('site.packages').'" class="btn-secondary">Boost packages</a><a href="'.route('site.safety').'" class="btn-ghost">Safety</a>',
     ])
@@ -26,7 +26,7 @@
                     ['Coverage', 'Hero angle + back + sides + ports/defects + accessories + scale (for furniture).'],
                     ['Honesty', 'Show scratches. Buyers who still come are ready to close; surprised buyers waste meetups.'],
                     ['Order', 'Best photo first — it is the Home grid cover.'],
-                    ['Upload', 'Tan Tan compresses (~1600px). Still start from a sharp original.'],
+                    ['Upload', 'Apun compresses (~1600px). Still start from a sharp original.'],
                 ] as $c)
                     <div class="rounded-lg bg-canvas p-3.5 ring-1 ring-line">
                         <h3 class="text-sm font-bold text-ink-900">{{ $c[0] }}</h3>

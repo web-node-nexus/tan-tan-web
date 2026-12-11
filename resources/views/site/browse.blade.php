@@ -5,7 +5,7 @@
         <div class="site-container py-8">
             <p class="text-xs font-bold uppercase tracking-[0.16em] text-primary-500">Marketplace</p>
             <h1 class="mt-1 text-3xl font-extrabold text-ink-900">Browse ads, jobs and services</h1>
-            <p class="mt-2 max-w-2xl text-sm leading-relaxed text-ink-500">Same listings as the Tan Tan app. Chat, apply and post from the app. Search here before you open it.</p>
+            <p class="mt-2 max-w-2xl text-sm leading-relaxed text-ink-500">Same listings as the Apun app. Chat, apply and post from the app. Search here before you open it.</p>
 
             <form method="get" action="{{ route('site.browse') }}" class="mt-6 grid gap-3 rounded-lg bg-canvas p-4 ring-1 ring-line md:grid-cols-12">
                 <label class="md:col-span-4">
@@ -159,7 +159,7 @@
     </script>
     @if ($mapsKey !== '' && $pins->isNotEmpty())
         <script>
-            function initTanTanMap() {
+            function initApunMap() {
                 const pins = @json($pins);
                 const map = new google.maps.Map(document.getElementById('ads-map'), {
                     center: { lat: pins[0].lat, lng: pins[0].lng },
@@ -173,6 +173,6 @@
                 });
             }
         </script>
-        <script async src="https://maps.googleapis.com/maps/api/js?key={{ $mapsKey }}&callback=initTanTanMap"></script>
+        <script async src="https://maps.googleapis.com/maps/api/js?key={{ $mapsKey }}&callback=initApunMap"></script>
     @endif
 @endsection

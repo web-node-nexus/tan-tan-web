@@ -65,7 +65,7 @@
     </section>
     <script>
         const required = @json($required);
-        const tokenKey = 'tantan_token';
+        const tokenKey = 'apun_token';
         const photos = [];
         let video = null;
         const form = document.getElementById('sell-form');

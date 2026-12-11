@@ -3,13 +3,13 @@
 @section('content')
     @include('partials.page-hero', [
         'heading' => 'Privacy policy',
-        'lead' => 'Last updated: 16 October 2026. What we collect, why we collect it, how long we keep it, who we share it with, and the choices you have — written for Tan Tan users in India.',
+        'lead' => 'Last updated: 16 October 2026. What we collect, why we collect it, how long we keep it, who we share it with, and the choices you have — written for Apun users in India.',
         'meta' => '<span class="stat-pill">Phone masked by default</span><span class="stat-pill">No data broker sales</span><span class="stat-pill">Delete anytime</span>',
     ])
 
     <section class="section-tight border-b border-line bg-surface">
         <div class="site-container max-w-3xl dense-prose space-y-3 text-sm leading-relaxed text-ink-500">
-            <p>We designed Tan Tan so local trade does not require publishing your phone number to the entire internet. Numbers stay masked unless you enable Show phone. Package payments go through a payment partner; we do not store full card numbers on Tan Tan servers.</p>
+            <p>We designed Apun so local trade does not require publishing your phone number to the entire internet. Numbers stay masked unless you enable Show phone. Package payments go through a payment partner; we do not store full card numbers on Apun servers.</p>
             <p>Quick links: <a href="{{ route('site.delete-account') }}" class="font-semibold text-primary-500">Delete account steps</a> · <a href="{{ route('site.terms') }}" class="font-semibold text-primary-500">Terms</a> · <a href="mailto:privacy@tantan.app" class="font-semibold text-primary-500">privacy@tantan.app</a> · <a href="{{ route('site.contact') }}" class="font-semibold text-primary-500">Contact form</a>.</p>
         </div>
     </section>

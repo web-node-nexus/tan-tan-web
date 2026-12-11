@@ -8,13 +8,13 @@
                 <div class="reveal flex items-center gap-3">
                     <img
                         src="{{ asset('images/brand/logo-320.png') }}"
-                        alt="TANTAN"
+                        alt="APUN"
                         width="72"
                         height="72"
                         class="h-[4.5rem] w-[4.5rem] object-contain drop-shadow-sm"
                     />
                     <div>
-                        <p class="text-2xl font-extrabold tracking-[0.06em] text-[#0B1F3A] sm:text-3xl">TANTAN</p>
+                        <p class="text-2xl font-extrabold tracking-[0.06em] text-[#0B1F3A] sm:text-3xl">APUN</p>
                         <p class="mt-1 text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-ink-400">Buy · Sell · Discover</p>
                     </div>
                 </div>

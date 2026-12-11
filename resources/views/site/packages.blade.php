@@ -54,7 +54,7 @@
             </div>
             <div class="dense-prose space-y-3 text-sm leading-relaxed text-ink-500">
                 <h2 class="section-title text-ink-900">Payments & fairness</h2>
-                <p>Checkout is inside the app via Razorpay (UPI/cards and other enabled methods). Tan Tan does not store full card numbers. Webhooks verify payment before any Featured/Top badge is applied — screenshots alone never unlock promotions.</p>
+                <p>Checkout is inside the app via Razorpay (UPI/cards and other enabled methods). Apun does not store full card numbers. Webhooks verify payment before any Featured/Top badge is applied — screenshots alone never unlock promotions.</p>
                 <p>Transaction history and PDF invoices live under Profile → Packages / Payments. Packages are non-transferable between accounts and apply only to the listing you select. Rejected or blocked ads cannot remain promoted.</p>
                 <p>Boosts improve visibility; they do not guarantee a sale. Refunds for consumed promotion time are generally not available; if payment succeeded but activation failed technically, contact support with your payment ID. See <a href="{{ route('site.terms') }}" class="font-semibold text-primary-500">Terms</a> and <a href="{{ route('site.faq') }}" class="font-semibold text-primary-500">FAQ</a>.</p>
             </div>

@@ -184,7 +184,7 @@
     @endif
     <script>
         const tools = document.getElementById('ad-tools');
-        const token = localStorage.getItem('tantan_token');
+        const token = localStorage.getItem('apun_token');
         const listingId = tools?.dataset.listing;
         const sellerId = tools?.dataset.seller;
         const note = document.getElementById('ad-tools-note');

@@ -2,7 +2,7 @@
 
 @section('content')
     @include('partials.page-hero', [
-        'heading' => 'Contact Tan Tan',
+        'heading' => 'Contact Apun',
         'lead' => 'Account help, listing issues, safety reports, payments, partnerships or press. Include phone, listing ID and screenshots for faster replies. Mon–Sat 10:00–19:00 IST; safety reports are prioritised.',
         'meta' => '<span class="stat-pill">support@tantan.app</span><span class="stat-pill">hello@tantan.app</span><span class="stat-pill">Mon–Sat 10–19 IST</span>',
     ])
@@ -11,7 +11,7 @@
         <div class="site-container grid gap-4 lg:grid-cols-3">
             @foreach ([
                 ['Faster replies', 'Send registered +91 phone, listing ID, payment ID (if any), and screenshots of the error or chat. Vague “app not working” messages take longer.'],
-                ['Safety first', 'Use Report in-app for scam listings, then email if urgent. Contact local police for theft or threats — Tan Tan cannot reverse cash/UPI sent to another person.'],
+                ['Safety first', 'Use Report in-app for scam listings, then email if urgent. Contact local police for theft or threats — Apun cannot reverse cash/UPI sent to another person.'],
                 ['Not for negotiation', 'Support will not haggle prices on your behalf or mediate every offline disagreement. We can review policy abuse, payment activation failures and account access.'],
             ] as $tip)
                 <div class="rounded-lg bg-canvas p-4 ring-1 ring-line">
@@ -36,7 +36,7 @@
                     </ul>
                 </div>
                 <div class="rounded-lg bg-primary-50 p-3.5 text-xs leading-relaxed text-ink-600 ring-1 ring-primary-100">
-                    Urgent safety issues: use Report in-app and contact local authorities if you are in danger or lost money to a crime. Do not share OTPs with anyone claiming to be Tan Tan support.
+                    Urgent safety issues: use Report in-app and contact local authorities if you are in danger or lost money to a crime. Do not share OTPs with anyone claiming to be Apun support.
                 </div>
                 <div class="panel text-xs text-ink-500">
                     <p class="text-[11px] font-bold uppercase tracking-wider text-ink-400">Self-serve first</p>

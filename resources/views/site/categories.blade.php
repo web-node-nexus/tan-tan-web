@@ -3,7 +3,7 @@
 @section('content')
     @include('partials.page-hero', [
         'heading' => 'Categories, subcategories & fields',
-        'lead' => 'Tan Tan organises India’s everyday trade into clear categories. Each one unlocks dynamic fields so a car search feels nothing like a sofa search — and serious buyers can filter instead of doom-scrolling.',
+        'lead' => 'Apun organises India’s everyday trade into clear categories. Each one unlocks dynamic fields so a car search feels nothing like a sofa search — and serious buyers can filter instead of doom-scrolling.',
         'image' => 'images/listings/scooter.jpg',
         'actions' => '<a href="'.route('site.download').'" class="btn-primary">Browse in app</a><a href="'.route('site.sellers').'" class="btn-secondary">Seller tips</a><a href="'.route('site.buyers').'" class="btn-ghost">Buyer tips</a>',
     ])
@@ -11,7 +11,7 @@
     <section class="section-tight border-b border-line bg-surface">
         <div class="site-container dense-prose text-sm leading-relaxed text-ink-500">
             <p>
-                Categories are managed from the Tan Tan admin and can grow over time. The list below matches the product direction for launch: vehicles, property, mobiles, electronics, furniture, fashion, jobs, services, pets, books & hobbies, kids, and other. Subcategories and fields shown are examples — exact options ship with seed data and can be edited without an app release.
+                Categories are managed from the Apun admin and can grow over time. The list below matches the product direction for launch: vehicles, property, mobiles, electronics, furniture, fashion, jobs, services, pets, books & hobbies, kids, and other. Subcategories and fields shown are examples — exact options ship with seed data and can be edited without an app release.
             </p>
             <p>
                 <strong class="text-ink-800">Why this matters:</strong> when sellers fill structured fields, buyers can run precise filters (“Petrol hatchback under ₹4 L within 10 km”, “2 BHK furnished under ₹25,000”). That keeps the feed useful as inventory grows in your city.

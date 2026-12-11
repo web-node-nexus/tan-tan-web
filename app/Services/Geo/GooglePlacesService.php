@@ -53,13 +53,67 @@ final class GooglePlacesService
             'latlng' => $lat.','.$lng,
             'key' => $key,
             'language' => 'en',
+            'result_type' => 'street_address|route|premise|subpremise|neighborhood|sublocality|sublocality_level_1|locality',
         ]);
-        $result = $body['results'][0] ?? null;
+        $results = is_array($body['results'] ?? null) ? $body['results'] : [];
+        // Empty when result_type filtered everything — retry without the filter.
+        if ($results === []) {
+            $body = $this->get('https://maps.googleapis.com/maps/api/geocode/json', [
+                'latlng' => $lat.','.$lng,
+                'key' => $key,
+                'language' => 'en',
+            ]);
+            $results = is_array($body['results'] ?? null) ? $body['results'] : [];
+        }
+        $result = $this->pickBestResult($results);
         if (! is_array($result)) {
             return null;
         }
 
-        return $this->storeResult($result, $lat, $lng);
+        // Keep the caller's GPS pin — Google's geometry is the area centroid and feels "wrong".
+        return $this->storeResult($result, $lat, $lng, keepPin: true);
+    }
+
+    /**
+     * Prefer a street / neighbourhood hit over a city or state polygon.
+     *
+     * @param  list<mixed>  $results
+     * @return array<string, mixed>|null
+     */
+    private function pickBestResult(array $results): ?array
+    {
+        $rank = [
+            'street_address' => 1,
+            'premise' => 2,
+            'subpremise' => 3,
+            'route' => 4,
+            'neighborhood' => 5,
+            'sublocality_level_1' => 6,
+            'sublocality' => 7,
+            'locality' => 8,
+            'administrative_area_level_2' => 9,
+            'administrative_area_level_1' => 10,
+        ];
+        $best = null;
+        $bestScore = PHP_INT_MAX;
+        foreach ($results as $result) {
+            if (! is_array($result)) {
+                continue;
+            }
+            $types = is_array($result['types'] ?? null) ? $result['types'] : [];
+            $score = 50;
+            foreach ($types as $type) {
+                if (is_string($type) && isset($rank[$type])) {
+                    $score = min($score, $rank[$type]);
+                }
+            }
+            if ($score < $bestScore) {
+                $bestScore = $score;
+                $best = $result;
+            }
+        }
+
+        return $best;
     }
 
     /**
@@ -102,7 +156,7 @@ final class GooglePlacesService
             if (! is_array($result)) {
                 continue;
             }
-            $stored = $this->storeResult($result, $lat ?? 0, $lng ?? 0);
+            $stored = $this->storeResult($result, $lat ?? 0, $lng ?? 0, keepPin: false);
             if ($stored) {
                 $rows[] = $stored;
             }
@@ -115,21 +169,28 @@ final class GooglePlacesService
      * @param  array<string, mixed>  $result
      * @return array<string, mixed>|null
      */
-    private function storeResult(array $result, float $fallbackLat, float $fallbackLng): ?array
+    private function storeResult(array $result, float $fallbackLat, float $fallbackLng, bool $keepPin = false): ?array
     {
         $components = is_array($result['address_components'] ?? null) ? $result['address_components'] : [];
-        $neighbourhood = $this->component($components, ['neighborhood', 'sublocality_level_1', 'sublocality']);
+        $neighbourhood = $this->component($components, ['neighborhood', 'sublocality_level_1', 'sublocality', 'route', 'premise']);
         $cityName = $this->component($components, ['locality', 'administrative_area_level_2']);
-        $name = $neighbourhood ?: (is_string($result['name'] ?? null) ? $result['name'] : $cityName);
+        $name = $neighbourhood
+            ?: (is_string($result['name'] ?? null) ? $result['name'] : null)
+            ?: $this->component($components, ['political'])
+            ?: $cityName;
         if ($name === null || $name === '') {
             return null;
         }
 
-        $lat = (float) ($result['geometry']['location']['lat'] ?? $fallbackLat);
-        $lng = (float) ($result['geometry']['location']['lng'] ?? $fallbackLng);
-        if ($lat === 0.0 && $lng === 0.0) {
+        $placeLat = (float) ($result['geometry']['location']['lat'] ?? $fallbackLat);
+        $placeLng = (float) ($result['geometry']['location']['lng'] ?? $fallbackLng);
+        if ($placeLat === 0.0 && $placeLng === 0.0) {
             return null;
         }
+
+        // Reverse-GPS: pin stays on the user. Suggest/autocomplete: pin is the place itself.
+        $lat = $keepPin ? $fallbackLat : $placeLat;
+        $lng = $keepPin ? $fallbackLng : $placeLng;
 
         $city = $cityName
             ? City::query()->where('is_active', true)->whereRaw('lower(name) = ?', [Str::lower($cityName)])->first()
@@ -144,13 +205,13 @@ final class GooglePlacesService
                     [
                         'city_id' => $city?->id,
                         'name' => $name,
-                        'latitude' => $lat,
-                        'longitude' => $lng,
+                        'latitude' => $placeLat,
+                        'longitude' => $placeLng,
                     ],
                 )
                 : Area::query()->updateOrCreate(
                     ['city_id' => $city?->id, 'name' => $name],
-                    ['latitude' => $lat, 'longitude' => $lng],
+                    ['latitude' => $placeLat, 'longitude' => $placeLng],
                 );
         }
 
@@ -177,24 +238,37 @@ final class GooglePlacesService
      */
     private function nearestArea(float $lat, float $lng): ?array
     {
+        // ~8 km box — previously ±0.45° (~50 km) snapped people to the wrong city area.
         $area = Area::query()
             ->with('city:id,name')
-            ->whereBetween('latitude', [$lat - 0.45, $lat + 0.45])
-            ->whereBetween('longitude', [$lng - 0.45, $lng + 0.45])
+            ->whereBetween('latitude', [$lat - 0.08, $lat + 0.08])
+            ->whereBetween('longitude', [$lng - 0.08, $lng + 0.08])
             ->get()
             ->sortBy(fn (Area $row): float => (($row->latitude - $lat) ** 2) + (($row->longitude - $lng) ** 2))
             ->first();
 
         if (! $area) {
-            return null;
+            $city = City::query()
+                ->where('is_active', true)
+                ->whereNotNull('latitude')
+                ->whereNotNull('longitude')
+                ->get()
+                ->sortBy(fn (City $row): float => (((float) $row->latitude - $lat) ** 2) + (((float) $row->longitude - $lng) ** 2))
+                ->first();
+            if (! $city || $this->km($lat, $lng, (float) $city->latitude, (float) $city->longitude) > 25) {
+                return null;
+            }
+
+            return $this->payload($city->name, $lat, $lng, $city, null);
         }
 
         $km = $this->km($lat, $lng, (float) $area->latitude, (float) $area->longitude);
-        if ($km > 40) {
+        if ($km > 8) {
             return null;
         }
 
-        return $this->payload($area->name, (float) $area->latitude, (float) $area->longitude, $area->city, $area);
+        // Keep the user's pin; only borrow the area/city label.
+        return $this->payload($area->name, $lat, $lng, $area->city, $area);
     }
 
     /**

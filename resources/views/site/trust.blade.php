@@ -61,7 +61,7 @@
         </div>
     </section>
     <script>
-        const tokenKey = 'tantan_token';
+        const tokenKey = 'apun_token';
         const errorBox = document.getElementById('trust-error');
         const auth = document.getElementById('trust-auth');
         const forms = document.getElementById('trust-forms');

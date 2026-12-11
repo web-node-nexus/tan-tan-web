@@ -33,7 +33,7 @@
         </div>
     </section>
     <script>
-        const tokenKey = 'tantan_token';
+        const tokenKey = 'apun_token';
         const errorBox = document.getElementById('work-error');
         async function api(path, options = {}) {
             const headers = options.headers || {};

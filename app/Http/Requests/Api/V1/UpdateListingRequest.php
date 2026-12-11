@@ -54,7 +54,7 @@ class UpdateListingRequest extends FormRequest
             'latitude' => ['nullable', 'numeric', 'between:-90,90'],
             'longitude' => ['nullable', 'numeric', 'between:-180,180'],
             'status' => ['sometimes', Rule::in(['draft', 'active', 'pending', 'sold'])],
-            'images' => ['nullable', 'array', 'max:8'],
+            'images' => ['nullable', 'array', 'max:12'],
             'images.*' => ['image', 'mimes:jpeg,jpg,png,webp', 'max:5120'],
         ];
     }

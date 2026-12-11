@@ -7,14 +7,14 @@
             <div class="lg:col-span-6">
                 <img
                     src="{{ asset('images/brand/logo-320.png') }}"
-                    alt="TANTAN"
+                    alt="APUN"
                     width="88"
                     height="88"
                     class="h-20 w-20 object-contain sm:h-[5.5rem] sm:w-[5.5rem]"
                 />
                 <p class="mt-3 text-sm font-semibold uppercase tracking-[0.2em] text-ink-400">Buy · Sell · Discover</p>
                 <h1 class="display mt-2">Get the app</h1>
-                <p class="lede mt-3">Post free ads, chat safely, filter nearby deals — English & हिन्दी. Same account on Android and iOS. The website explains Tan Tan; the app is where you buy, sell and message.</p>
+                <p class="lede mt-3">Post free ads, chat safely, filter nearby deals — English & हिन्दी. Same account on Android and iOS. The website explains Apun; the app is where you buy, sell and message.</p>
                 <div class="mt-5 flex flex-wrap gap-2.5">
                     <span class="inline-flex min-h-12 items-center rounded-md bg-ink-900 px-5 text-sm font-semibold text-white shadow-[var(--shadow-e2)]">Google Play</span>
                     <span class="inline-flex min-h-12 items-center rounded-md border border-line bg-surface px-5 text-sm font-semibold text-ink-900 shadow-[var(--shadow-e1)]">App Store</span>

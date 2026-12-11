@@ -1,6 +1,6 @@
 @php
     $image = $image ?? null;
-    $kicker = $kicker ?? 'tantan';
+    $kicker = $kicker ?? 'apun';
 @endphp
 
 <section class="relative overflow-hidden grain border-b border-line">

@@ -125,7 +125,9 @@ class ListingLocationApiTest extends TestCase
         $this->getJson('/api/v1/places/reverse?lat=26.85&lng=80.95')
             ->assertOk()
             ->assertJsonPath('data.name', 'Hazratganj')
-            ->assertJsonPath('data.city_id', $city->id);
+            ->assertJsonPath('data.city_id', $city->id)
+            ->assertJsonPath('data.latitude', 26.85)
+            ->assertJsonPath('data.longitude', 80.95);
 
         $this->assertDatabaseHas('areas', [
             'google_place_id' => 'place-hazratganj',

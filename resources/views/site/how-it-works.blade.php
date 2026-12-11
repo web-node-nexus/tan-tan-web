@@ -2,7 +2,7 @@
 
 @section('content')
     @include('partials.page-hero', [
-        'heading' => 'How Tan Tan works — full walkthrough',
+        'heading' => 'How Apun works — full walkthrough',
         'lead' => 'This page is the long version: onboarding, location, home discovery, search & filters, posting, My Ads, chat/offers, boosts, notifications, and account controls. Use it as a product guide before you download — or keep it open while you try the app.',
         'image' => 'images/site/hero-chat.jpg',
         'imageCaption' => 'Realtime chat with offers, images and safety tips',
@@ -19,16 +19,16 @@
     <section class="section border-b border-line">
         <div class="site-container dense-prose space-y-3 text-sm leading-relaxed text-ink-500">
             <h2 class="section-title text-ink-900">1) Onboarding & account</h2>
-            <p>Open Tan Tan and you will see a short animated splash, then a 3-slide onboarding. Slide one includes language selection: <strong class="text-ink-800">English / हिन्दी</strong>. You can change language later in Settings.</p>
+            <p>Open Apun and you will see a short animated splash, then a 3-slide onboarding. Slide one includes language selection: <strong class="text-ink-800">English / हिन्दी</strong>. You can change language later in Settings.</p>
             <p>Sign-in is mobile OTP first. Enter your +91 number, receive a 6-digit code, and verify. On Android we aim to support OTP auto-read; on iOS we use one-time-code autofill where available. A resend timer prevents abuse (rate limited on the API). Email and Google are secondary options for people who prefer them, but phone remains the identity backbone for classifieds in India.</p>
-            <p>Your profile can include photo, name, bio, contact preferences, and later a verified badge when Tan Tan’s checks say so. There is no separate “seller registration” form — posting is just another action on the same account.</p>
+            <p>Your profile can include photo, name, bio, contact preferences, and later a verified badge when Apun’s checks say so. There is no separate “seller registration” form — posting is just another action on the same account.</p>
         </div>
     </section>
 
     <section class="section border-b border-line bg-surface">
         <div class="site-container dense-prose space-y-3 text-sm leading-relaxed text-ink-500">
             <h2 class="section-title text-ink-900">2) Location: GPS or manual</h2>
-            <p>After login (or when you first need it), Tan Tan asks for location with a friendly permission screen — not a sudden system popup with no context. You can <strong class="text-ink-800">Use current location</strong> or <strong class="text-ink-800">Choose manually</strong> via city/area search.</p>
+            <p>After login (or when you first need it), Apun asks for location with a friendly permission screen — not a sudden system popup with no context. You can <strong class="text-ink-800">Use current location</strong> or <strong class="text-ink-800">Choose manually</strong> via city/area search.</p>
             <p>Location powers: Home “near you” recommendations, Featured nearby carousels, distance filters, and map previews on listing detail. You can change it anytime from the location pill on Home. If you deny GPS, manual city selection still works.</p>
         </div>
     </section>
@@ -50,7 +50,7 @@
                     </div>
                 @endforeach
             </div>
-            <p class="mt-3 text-sm text-ink-500">Favourites are optimistic (heart reacts instantly). Similar and nearby ads help you compare without starting a new search from scratch. Share uses deep links such as <code class="rounded bg-canvas px-1.5 py-0.5 text-xs">tantan://listing/:id</code>.</p>
+            <p class="mt-3 text-sm text-ink-500">Favourites are optimistic (heart reacts instantly). Similar and nearby ads help you compare without starting a new search from scratch. Share uses deep links such as <code class="rounded bg-canvas px-1.5 py-0.5 text-xs">apun://listing/:id</code>.</p>
         </div>
     </section>
 
@@ -61,7 +61,7 @@
             <div class="mt-4 space-y-2">
                 @foreach ([
                     ['Step 1 — Category', 'Choose a main category and subcategory. Dynamic fields load for that path (example Cars: brand, model, year, km, fuel, transmission, owners).'],
-                    ['Step 2 — Photos', 'Add multiple photos from camera or gallery. Drag to reorder. Tan Tan compresses before upload (max ~1600px, quality ~0.7) to respect mobile data.'],
+                    ['Step 2 — Photos', 'Add multiple photos from camera or gallery. Drag to reorder. Apun compresses before upload (max ~1600px, quality ~0.7) to respect mobile data.'],
                     ['Step 3 — Details & price', 'Title, description, price, negotiable/fixed, condition, location, and all category fields. Validation prevents empty required fields.'],
                     ['Step 4 — Review', 'Preview exactly what buyers will see. Submit. You may land in Pending if moderation is on. Success screen can upsell a boost.'],
                 ] as $step)
@@ -109,7 +109,7 @@
 
     @include('partials.cta-band', [
         'heading' => 'Ready to try the loop?',
-        'text' => 'Download Tan Tan and post or browse within minutes.',
+        'text' => 'Download Apun and post or browse within minutes.',
         'primaryHref' => route('site.download'),
         'primaryLabel' => 'Get the app',
         'secondaryHref' => route('site.faq'),

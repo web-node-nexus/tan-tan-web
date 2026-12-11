@@ -2,7 +2,7 @@
 
 @section('content')
     @include('partials.page-hero', [
-        'heading' => 'Delete your Tan Tan account',
+        'heading' => 'Delete your Apun account',
         'lead' => 'Permanent deletion steps for store compliance and your control — from the app (recommended) or by email if you cannot sign in. Export invoices before you confirm.',
         'meta' => '<span class="stat-pill">OTP confirm in-app</span><span class="stat-pill">~30 day purge target</span><span class="stat-pill">support@tantan.app</span>',
     ])
@@ -29,7 +29,7 @@
                 <span class="inline-flex rounded-full bg-primary-100 px-3 py-1 text-xs font-semibold text-primary-600">Recommended</span>
                 <h2 class="mt-4 text-xl font-bold text-ink-900">Method A — In the app</h2>
                 <ol class="mt-5 list-decimal space-y-3 pl-5 text-sm leading-relaxed text-ink-500">
-                    <li>Sign in to Tan Tan with the account you want to delete.</li>
+                    <li>Sign in to Apun with the account you want to delete.</li>
                     <li>Open Profile → Settings → Delete account.</li>
                     <li>Read the warning about permanent loss of listings and chat access.</li>
                     <li>Confirm with the OTP sent to your registered phone (or the in-app confirmation step shown).</li>
