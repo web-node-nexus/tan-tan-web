@@ -139,7 +139,7 @@ final class ChatService
         $conversation->forceFill(['last_message_at' => now()])->save();
         $message->load('sender:id,name');
 
-        broadcast(new MessageSent($message));
+        $this->safeBroadcast(new MessageSent($message));
 
         return $message;
     }
@@ -147,7 +147,7 @@ final class ChatService
     public function typing(Conversation $conversation, User $user): void
     {
         $this->assertParticipant($conversation, $user);
-        broadcast(new UserTyping($conversation, $user))->toOthers();
+        $this->safeBroadcast(new UserTyping($conversation, $user), toOthers: true);
     }
 
     public function makeOffer(Conversation $conversation, User $buyer, float $amount): Offer
@@ -240,7 +240,7 @@ final class ChatService
             ->update(['read_at' => now()]);
 
         if ($updated > 0) {
-            broadcast(new MessagesRead($conversation, $reader))->toOthers();
+            $this->safeBroadcast(new MessagesRead($conversation, $reader), toOthers: true);
         }
     }
 
@@ -275,6 +275,22 @@ final class ChatService
 
         if ($blocked) {
             throw ValidationException::withMessages(['user' => 'Chat is unavailable with this user.']);
+        }
+    }
+
+    /**
+     * Realtime is best-effort — never fail chat HTTP because Reverb/Pusher is down.
+     * Important: do not use broadcast()'s PendingBroadcast (it throws in __destruct outside try/catch).
+     */
+    private function safeBroadcast(object $event, bool $toOthers = false): void
+    {
+        try {
+            if ($toOthers && method_exists($event, 'dontBroadcastToCurrentUser')) {
+                $event->dontBroadcastToCurrentUser();
+            }
+            event($event);
+        } catch (\Throwable $e) {
+            report($e);
         }
     }
 }
