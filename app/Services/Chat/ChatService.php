@@ -46,10 +46,9 @@ final class ChatService
             $listing->increment('chats_count');
         }
 
+        // Only send what the client asked for — never auto-duplicate quick-reply text.
         if ($firstMessage && trim($firstMessage) !== '') {
             $this->send($conversation, $buyer, trim($firstMessage));
-        } elseif ($conversation->wasRecentlyCreated) {
-            $this->send($conversation, $buyer, 'Hi! Is this still available?', 'system');
         }
 
         return $conversation->load([
@@ -280,17 +279,21 @@ final class ChatService
 
     /**
      * Realtime is best-effort — never fail chat HTTP because Reverb/Pusher is down.
-     * Important: do not use broadcast()'s PendingBroadcast (it throws in __destruct outside try/catch).
+     * Runs after the response so a dead websocket never blocks send/start.
      */
     private function safeBroadcast(object $event, bool $toOthers = false): void
     {
-        try {
-            if ($toOthers && method_exists($event, 'dontBroadcastToCurrentUser')) {
-                $event->dontBroadcastToCurrentUser();
-            }
-            event($event);
-        } catch (\Throwable $e) {
-            report($e);
+        if ($toOthers && method_exists($event, 'dontBroadcastToCurrentUser')) {
+            $event->dontBroadcastToCurrentUser();
         }
+
+        dispatch(function () use ($event): void {
+            try {
+                (new \Illuminate\Broadcasting\BroadcastEvent($event))
+                    ->handle(app(\Illuminate\Contracts\Broadcasting\Factory::class));
+            } catch (\Throwable $e) {
+                report($e);
+            }
+        })->afterResponse();
     }
 }
