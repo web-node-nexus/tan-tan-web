@@ -4,6 +4,7 @@ namespace App\Http\Resources\Api\V1;
 
 use App\Models\Listing;
 use App\Services\Trust\ReviewEligibility;
+use App\Support\ApiViewer;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -16,10 +17,10 @@ class ListingResource extends JsonResource
     public function toArray(Request $request): array
     {
         // Public listing routes have no auth middleware — resolve Sanctum bearer token explicitly.
-        $user = $request->user('sanctum') ?? $request->user() ?? auth('sanctum')->user();
+        $user = ApiViewer::user($request);
         $isFavourited = false;
-        if (isset($this->favourited_by_viewer)) {
-            $isFavourited = (bool) $this->favourited_by_viewer;
+        if (array_key_exists('favourited_by_viewer', $this->resource->getAttributes())) {
+            $isFavourited = (bool) $this->resource->getAttribute('favourited_by_viewer');
         } elseif ($user && $this->relationLoaded('favourites')) {
             $isFavourited = $this->favourites->contains('user_id', $user->id);
         }

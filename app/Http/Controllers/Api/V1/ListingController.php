@@ -10,6 +10,7 @@ use App\Models\Listing;
 use App\Services\Listings\ListingQuotaService;
 use App\Services\Listings\ListingService;
 use App\Support\ApiResponse;
+use App\Support\ApiViewer;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -23,9 +24,10 @@ class ListingController extends Controller
     public function index(Request $request): JsonResponse
     {
         $filters = $request->query();
-        $viewer = $request->user('sanctum') ?? auth('sanctum')->user();
+        $viewer = ApiViewer::user($request);
         if ($viewer) {
             $filters['user_id'] = $viewer->id;
+            $request->setUserResolver(static fn () => $viewer);
         }
 
         $page = $this->listings->search($filters, (int) $request->integer('per_page', 20));
@@ -47,7 +49,10 @@ class ListingController extends Controller
     {
         $this->authorize('view', $listing);
 
-        $viewer = $request->user('sanctum') ?? auth('sanctum')->user();
+        $viewer = ApiViewer::user($request);
+        if ($viewer) {
+            $request->setUserResolver(static fn () => $viewer);
+        }
         $with = ['category', 'city.state', 'area', 'images', 'user'];
         if ($viewer) {
             $with['favourites'] = fn ($q) => $q->where('user_id', $viewer->id);
