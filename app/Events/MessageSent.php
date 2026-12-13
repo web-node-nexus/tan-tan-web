@@ -6,11 +6,14 @@ use App\Http\Resources\Api\V1\MessageResource;
 use App\Models\Message;
 use Illuminate\Broadcasting\InteractsWithSockets;
 use Illuminate\Broadcasting\PrivateChannel;
-use Illuminate\Contracts\Broadcasting\ShouldBroadcast;
 use Illuminate\Foundation\Events\Dispatchable;
 use Illuminate\Queue\SerializesModels;
 
-class MessageSent implements ShouldBroadcast
+/**
+ * Broadcast payload only — ChatService fires this via safeBroadcast after the HTTP response.
+ * Do not implement ShouldBroadcast: that re-enters the queue and can 500 the chat request.
+ */
+class MessageSent
 {
     use Dispatchable, InteractsWithSockets, SerializesModels;
 

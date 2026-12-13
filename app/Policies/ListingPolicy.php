@@ -35,7 +35,8 @@ class ListingPolicy
             return true;
         }
 
-        return $user !== null && $user->id === $listing->user_id;
+        // Owner may open their own pending / sold / rejected / expired ads (My Ads → detail).
+        return $user !== null && (int) $user->id === (int) $listing->user_id;
     }
 
     public function create(User $user): bool

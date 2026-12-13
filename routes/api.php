@@ -35,10 +35,12 @@ Route::prefix('v1')->group(function (): void {
     Route::get('/places/reverse', [PlaceController::class, 'reverse'])->name('api.v1.places.reverse');
     Route::get('/banners', [BannerController::class, 'index'])->name('api.v1.banners.index');
     Route::get('/packages', [PackageController::class, 'index'])->name('api.v1.packages.index');
-    Route::get('/listings', [ListingController::class, 'index'])->name('api.v1.listings.index');
-    Route::get('/listings/{listing}', [ListingController::class, 'show'])->name('api.v1.listings.show');
-    Route::get('/users/{user}/reviews', [ReviewController::class, 'forUser'])->name('api.v1.reviews.for_user');
-    Route::get('/sellers/{user}', [SellerController::class, 'show'])->name('api.v1.sellers.show');
+    Route::middleware('auth.optional')->group(function (): void {
+        Route::get('/listings', [ListingController::class, 'index'])->name('api.v1.listings.index');
+        Route::get('/listings/{listing}', [ListingController::class, 'show'])->name('api.v1.listings.show');
+        Route::get('/users/{user}/reviews', [ReviewController::class, 'forUser'])->name('api.v1.reviews.for_user');
+        Route::get('/sellers/{user}', [SellerController::class, 'show'])->name('api.v1.sellers.show');
+    });
 
     Route::prefix('auth')->group(function (): void {
         Route::post('/otp/send', [AuthController::class, 'sendOtp'])

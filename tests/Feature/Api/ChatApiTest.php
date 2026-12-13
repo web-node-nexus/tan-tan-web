@@ -101,6 +101,54 @@ class ChatApiTest extends TestCase
             ->assertJsonPath('data.0.is_favourited', true);
     }
 
+    public function test_owner_can_view_own_non_active_listing_with_bearer_token(): void
+    {
+        [$listing, $seller] = $this->seedListing();
+        $listing->forceFill(['status' => 'pending'])->save();
+        $token = $seller->createToken('mobile')->plainTextToken;
+
+        $this->getJson("/api/v1/listings/{$listing->id}")
+            ->assertForbidden();
+
+        $this->withToken($token)
+            ->getJson("/api/v1/listings/{$listing->id}")
+            ->assertOk()
+            ->assertJsonPath('data.id', $listing->id)
+            ->assertJsonPath('data.status', 'pending')
+            ->assertJsonPath('data.is_mine', true);
+    }
+
+    public function test_chat_send_succeeds_when_broadcast_driver_is_down(): void
+    {
+        config([
+            'broadcasting.default' => 'reverb',
+            'broadcasting.connections.reverb.key' => 'test-key',
+            'broadcasting.connections.reverb.secret' => 'test-secret',
+            'broadcasting.connections.reverb.app_id' => 'test-app',
+            'broadcasting.connections.reverb.options.host' => '127.0.0.1',
+            'broadcasting.connections.reverb.options.port' => 59999,
+            'broadcasting.connections.reverb.options.scheme' => 'http',
+            'queue.default' => 'sync',
+        ]);
+
+        [$listing] = $this->seedListing();
+        $buyer = User::factory()->create(['phone' => '9000000005', 'name' => 'Buyer']);
+        Sanctum::actingAs($buyer);
+
+        $start = $this->postJson('/api/v1/conversations', [
+            'listing_id' => $listing->id,
+            'message' => 'Hello seller',
+        ])->assertCreated();
+
+        $conversationId = $start->json('data.id');
+
+        $this->postJson("/api/v1/conversations/{$conversationId}/messages", [
+            'body' => 'Second message must not 500',
+        ])
+            ->assertCreated()
+            ->assertJsonPath('data.body', 'Second message must not 500');
+    }
+
     /**
      * @return array{0: Listing, 1: User}
      */

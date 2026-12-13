@@ -279,14 +279,18 @@ final class ChatService
 
     /**
      * Realtime is best-effort — never fail chat HTTP because Reverb/Pusher is down.
-     * Runs after the response so a dead websocket never blocks send/start.
      */
     private function safeBroadcast(object $event, bool $toOthers = false): void
     {
+        if (config('broadcasting.default') === 'null') {
+            return;
+        }
+
         if ($toOthers && method_exists($event, 'dontBroadcastToCurrentUser')) {
             $event->dontBroadcastToCurrentUser();
         }
 
+        // After the response: a dead Reverb must not turn "send message" into HTTP 500.
         dispatch(function () use ($event): void {
             try {
                 (new \Illuminate\Broadcasting\BroadcastEvent($event))

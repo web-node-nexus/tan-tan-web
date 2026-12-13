@@ -24,10 +24,9 @@ class ListingController extends Controller
     public function index(Request $request): JsonResponse
     {
         $filters = $request->query();
-        $viewer = ApiViewer::user($request);
+        $viewer = $request->user() ?? ApiViewer::user($request);
         if ($viewer) {
             $filters['user_id'] = $viewer->id;
-            $request->setUserResolver(static fn () => $viewer);
         }
 
         $page = $this->listings->search($filters, (int) $request->integer('per_page', 20));
@@ -47,18 +46,16 @@ class ListingController extends Controller
 
     public function show(Request $request, Listing $listing): JsonResponse
     {
+        // auth.optional middleware already bound the Sanctum user (needed for own pending/sold ads).
         $this->authorize('view', $listing);
 
-        $viewer = ApiViewer::user($request);
-        if ($viewer) {
-            $request->setUserResolver(static fn () => $viewer);
-        }
+        $viewer = $request->user() ?? ApiViewer::user($request);
         $with = ['category', 'city.state', 'area', 'images', 'user'];
         if ($viewer) {
             $with['favourites'] = fn ($q) => $q->where('user_id', $viewer->id);
         }
         $listing->load($with);
-        $this->listings->incrementViews($listing, $viewer);
+        $this->listings->incrementViews($listing, $viewer instanceof \App\Models\User ? $viewer : null);
 
         return ApiResponse::success(
             (new ListingResource($listing->fresh($with)))->resolve(),

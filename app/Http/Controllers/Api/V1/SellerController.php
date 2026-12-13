@@ -24,7 +24,7 @@ class SellerController extends Controller
             ->get();
 
         $following = false;
-        $viewer = $request->user('sanctum') ?? auth('sanctum')->user();
+        $viewer = $request->user() ?? \App\Support\ApiViewer::user($request);
         if ($viewer) {
             $following = SellerFollow::query()
                 ->where('follower_id', $viewer->id)
