@@ -121,6 +121,7 @@ class ChatApiTest extends TestCase
     public function test_chat_send_succeeds_when_broadcast_driver_is_down(): void
     {
         config([
+            'broadcasting.chat_realtime' => true,
             'broadcasting.default' => 'reverb',
             'broadcasting.connections.reverb.key' => 'test-key',
             'broadcasting.connections.reverb.secret' => 'test-secret',

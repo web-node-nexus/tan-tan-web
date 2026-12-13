@@ -19,6 +19,18 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Chat realtime (Reverb)
+    |--------------------------------------------------------------------------
+    |
+    | Keep false until Reverb is confirmed healthy in production.
+    | Chat HTTP + mobile polling work without this.
+    |
+    */
+
+    'chat_realtime' => (bool) env('CHAT_REALTIME', false),
+
+    /*
+    |--------------------------------------------------------------------------
     | Broadcast Connections
     |--------------------------------------------------------------------------
     |

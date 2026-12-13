@@ -278,10 +278,15 @@ final class ChatService
     }
 
     /**
-     * Realtime is best-effort — never fail chat HTTP because Reverb/Pusher is down.
+     * Realtime is optional. Chat HTTP must succeed even when Reverb is down/misconfigured.
+     * Mobile already polls every few seconds while the socket shows SYNC.
      */
     private function safeBroadcast(object $event, bool $toOthers = false): void
     {
+        if (! (bool) config('broadcasting.chat_realtime', false)) {
+            return;
+        }
+
         if (config('broadcasting.default') === 'null') {
             return;
         }
@@ -290,14 +295,17 @@ final class ChatService
             $event->dontBroadcastToCurrentUser();
         }
 
-        // After the response: a dead Reverb must not turn "send message" into HTTP 500.
-        dispatch(function () use ($event): void {
-            try {
-                (new \Illuminate\Broadcasting\BroadcastEvent($event))
-                    ->handle(app(\Illuminate\Contracts\Broadcasting\Factory::class));
-            } catch (\Throwable $e) {
-                report($e);
-            }
-        })->afterResponse();
+        try {
+            dispatch(function () use ($event): void {
+                try {
+                    (new \Illuminate\Broadcasting\BroadcastEvent($event))
+                        ->handle(app(\Illuminate\Contracts\Broadcasting\Factory::class));
+                } catch (\Throwable $e) {
+                    report($e);
+                }
+            })->afterResponse();
+        } catch (\Throwable $e) {
+            report($e);
+        }
     }
 }
