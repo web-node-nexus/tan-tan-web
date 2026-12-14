@@ -106,6 +106,11 @@ class ConversationController extends Controller
             'Message body or attachment is required.',
         );
 
+        abort_unless(
+            in_array((int) $request->user()->id, [(int) $conversation->buyer_id, (int) $conversation->seller_id], true),
+            403,
+        );
+
         $message = $this->chat->send(
             $conversation,
             $request->user(),

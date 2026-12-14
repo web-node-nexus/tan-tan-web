@@ -138,6 +138,7 @@ final class ChatService
         $conversation->forceFill(['last_message_at' => now()])->save();
         $message->load('sender:id,name');
 
+        // Never block HTTP chat on realtime.
         $this->safeBroadcast(new MessageSent($message));
 
         return $message;
@@ -146,6 +147,7 @@ final class ChatService
     public function typing(Conversation $conversation, User $user): void
     {
         $this->assertParticipant($conversation, $user);
+        // Typing is best-effort only.
         $this->safeBroadcast(new UserTyping($conversation, $user), toOthers: true);
     }
 
@@ -278,34 +280,12 @@ final class ChatService
     }
 
     /**
-     * Realtime is optional. Chat HTTP must succeed even when Reverb is down/misconfigured.
-     * Mobile already polls every few seconds while the socket shows SYNC.
+     * Realtime is currently disabled in production.
+     * Do not call broadcast()/event() here — those can 500 the chat request when Reverb is down.
      */
     private function safeBroadcast(object $event, bool $toOthers = false): void
     {
-        if (! (bool) config('broadcasting.chat_realtime', false)) {
-            return;
-        }
-
-        if (config('broadcasting.default') === 'null') {
-            return;
-        }
-
-        if ($toOthers && method_exists($event, 'dontBroadcastToCurrentUser')) {
-            $event->dontBroadcastToCurrentUser();
-        }
-
-        try {
-            dispatch(function () use ($event): void {
-                try {
-                    (new \Illuminate\Broadcasting\BroadcastEvent($event))
-                        ->handle(app(\Illuminate\Contracts\Broadcasting\Factory::class));
-                } catch (\Throwable $e) {
-                    report($e);
-                }
-            })->afterResponse();
-        } catch (\Throwable $e) {
-            report($e);
-        }
+        // Intentionally empty. Enable later with a dedicated queue worker + healthy Reverb.
+        unset($event, $toOthers);
     }
 }
