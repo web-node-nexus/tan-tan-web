@@ -69,6 +69,9 @@ final class GooglePlacesService
             return null;
         }
 
+        // Enrich neighbourhood / pin from any result — best hit is often city/postal only.
+        $result = $this->enrichFromResults($result, $results);
+
         return $this->storeResult($result, $lat, $lng, keepPin: true);
     }
 
@@ -162,7 +165,7 @@ final class GooglePlacesService
             'sublocality_level_2' => 6,
             'sublocality_level_1' => 7,
             'sublocality' => 8,
-            'postal_code' => 9,
+            'postal_code' => 15,
             'locality' => 20,
             'administrative_area_level_2' => 25,
             'administrative_area_level_1' => 30,
@@ -187,6 +190,46 @@ final class GooglePlacesService
         }
 
         return $best;
+    }
+
+    /**
+     * Copy missing neighbourhood / locality / postal fields from sibling geocode hits.
+     *
+     * @param  array<string, mixed>  $primary
+     * @param  list<mixed>  $results
+     * @return array<string, mixed>
+     */
+    private function enrichFromResults(array $primary, array $results): array
+    {
+        $components = is_array($primary['address_components'] ?? null) ? $primary['address_components'] : [];
+        $needArea = $this->component($components, [
+            'neighborhood', 'sublocality_level_2', 'sublocality_level_1', 'sublocality', 'premise', 'route',
+        ]) === null;
+
+        if (! $needArea) {
+            return $primary;
+        }
+
+        foreach ($results as $result) {
+            if (! is_array($result) || $result === $primary) {
+                continue;
+            }
+            $extra = is_array($result['address_components'] ?? null) ? $result['address_components'] : [];
+            $area = $this->component($extra, [
+                'neighborhood', 'sublocality_level_2', 'sublocality_level_1', 'sublocality',
+            ]);
+            if ($area === null) {
+                continue;
+            }
+            $primary['address_components'] = array_values([...$extra, ...$components]);
+            if (! is_string($primary['formatted_address'] ?? null) && is_string($result['formatted_address'] ?? null)) {
+                $primary['formatted_address'] = $result['formatted_address'];
+            }
+
+            return $primary;
+        }
+
+        return $primary;
     }
 
     /**
