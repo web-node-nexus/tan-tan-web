@@ -45,6 +45,14 @@ return [
         'maps_key' => env('GOOGLE_MAPS_API_KEY'),
     ],
 
+    'firebase' => [
+        'project_id' => env('FIREBASE_PROJECT_ID', 'apun-7f870'),
+        // Absolute path, or path relative to backend/ (e.g. storage/app/firebase/service-account.json)
+        'credentials' => env('FIREBASE_CREDENTIALS', 'storage/app/firebase/service-account.json'),
+        // Optional inline JSON (takes precedence over file path)
+        'credentials_json' => env('FIREBASE_CREDENTIALS_JSON'),
+    ],
+
     'tantan' => [
         'ad_expiry_days' => (int) env('TANTAN_AD_EXPIRY_DAYS', 30),
         'free_ad_limit' => (int) env('TANTAN_FREE_AD_LIMIT', 2),

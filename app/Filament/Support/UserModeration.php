@@ -3,7 +3,7 @@
 namespace App\Filament\Support;
 
 use App\Models\User;
-use App\Services\Push\ExpoPushService;
+use App\Services\Push\FcmPushService;
 use Filament\Actions\Action;
 use Filament\Actions\BulkAction;
 use Filament\Forms\Components\Textarea;
@@ -67,7 +67,7 @@ class UserModeration
                 Textarea::make('body')->required()->rows(4)->maxLength(240),
             ])
             ->action(function (User $record, array $data): void {
-                $sent = app(ExpoPushService::class)->notifyUser(
+                $sent = app(FcmPushService::class)->notifyUser(
                     $record,
                     (string) $data['title'],
                     (string) $data['body'],
@@ -96,7 +96,7 @@ class UserModeration
             ])
             ->deselectRecordsAfterCompletion()
             ->action(function (Collection $records, array $data): void {
-                $sent = app(ExpoPushService::class)->notifyUsers(
+                $sent = app(FcmPushService::class)->notifyUsers(
                     $records->modelKeys(),
                     (string) $data['title'],
                     (string) $data['body'],

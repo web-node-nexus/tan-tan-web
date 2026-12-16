@@ -9,14 +9,14 @@ use App\Models\SavedSearch;
 use App\Models\SellerFollow;
 use App\Models\User;
 use App\Models\UserAlert;
-use App\Services\Push\ExpoPushService;
+use App\Services\Push\FcmPushService;
 use App\Support\SearchText;
 
 final class SavedSearchAlertService
 {
     public function __construct(
         private readonly SearchText $text,
-        private readonly ExpoPushService $push,
+        private readonly FcmPushService $push,
     ) {}
 
     public function notifyMatches(Listing $listing): void

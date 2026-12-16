@@ -4,7 +4,7 @@ namespace App\Filament\Pages;
 
 use App\Models\PushToken;
 use App\Models\User;
-use App\Services\Push\ExpoPushService;
+use App\Services\Push\FcmPushService;
 use Filament\Actions\Action;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
@@ -119,7 +119,7 @@ class SendPush extends Page
             ]);
     }
 
-    public function send(ExpoPushService $push): void
+    public function send(FcmPushService $push): void
     {
         $data = $this->form->getState();
         $title = (string) $data['title'];

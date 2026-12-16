@@ -46,7 +46,7 @@ class AlertController extends Controller
     public function pushToken(Request $request): JsonResponse
     {
         $data = $request->validate([
-            'token' => ['required', 'string', 'max:255'],
+            'token' => ['required', 'string', 'max:512'],
             'platform' => ['nullable', 'string', 'max:20'],
         ]);
 

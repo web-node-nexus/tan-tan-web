@@ -13,7 +13,7 @@ use App\Models\PushToken;
 use App\Models\User;
 use App\Models\UserAlert;
 use App\Models\UserBlock;
-use App\Services\Push\ExpoPushService;
+use App\Services\Push\FcmPushService;
 use App\Services\Search\SavedSearchAlertService;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Http\UploadedFile;
@@ -24,7 +24,7 @@ use Throwable;
 
 final class ChatService
 {
-    public function __construct(private readonly ExpoPushService $push) {}
+    public function __construct(private readonly FcmPushService $push) {}
 
     public function start(User $buyer, Listing $listing, ?string $firstMessage = null): Conversation
     {
