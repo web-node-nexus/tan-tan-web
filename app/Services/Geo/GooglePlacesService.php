@@ -288,15 +288,7 @@ final class GooglePlacesService
     private function storeResult(array $result, float $fallbackLat, float $fallbackLng, bool $keepPin = false): ?array
     {
         $components = is_array($result['address_components'] ?? null) ? $result['address_components'] : [];
-        $areaName = $this->component($components, [
-            'neighborhood',
-            'sublocality_level_2',
-            'sublocality_level_1',
-            'sublocality',
-            'premise',
-            'route',
-        ]);
-        $cityName = $this->component($components, ['locality', 'administrative_area_level_2']);
+        [$areaName, $cityName] = $this->mapIndiaAreaAndCity($components);
         $state = $this->component($components, ['administrative_area_level_1']);
         $postal = $this->component($components, ['postal_code']);
         $formatted = is_string($result['formatted_address'] ?? null) ? $result['formatted_address'] : null;
@@ -352,6 +344,47 @@ final class GooglePlacesService
             postalCode: $postal,
             formattedAddress: $formatted,
         );
+    }
+
+    /**
+     * Local area = Google locality (Mandhana). City = district hub (Kanpur Nagar → Kanpur).
+     *
+     * @param  list<array<string, mixed>>  $components
+     * @return array{0: ?string, 1: ?string}
+     */
+    private function mapIndiaAreaAndCity(array $components): array
+    {
+        $locality = $this->component($components, ['locality']);
+        $district = $this->component($components, ['administrative_area_level_3', 'administrative_area_level_2']);
+        $colony = $this->component($components, [
+            'neighborhood', 'sublocality_level_1', 'sublocality', 'sublocality_level_2',
+        ]);
+        $districtCity = $this->normalizeCityCandidate($district);
+
+        if ($districtCity && $locality && Str::lower($locality) !== Str::lower($districtCity)) {
+            return [$locality, $districtCity];
+        }
+        if ($locality) {
+            $area = ($colony && Str::lower($colony) !== Str::lower($locality)) ? $colony : null;
+
+            return [$area, $locality];
+        }
+
+        return [$colony, $districtCity];
+    }
+
+    private function normalizeCityCandidate(?string $name): ?string
+    {
+        if ($name === null || trim($name) === '') {
+            return null;
+        }
+        $cleaned = trim((string) preg_replace(
+            '/\s+(Nagar|District|Division|Tehsil|Mandal|Municipal Corporation|Metro)$/i',
+            '',
+            $name,
+        ));
+
+        return $cleaned !== '' ? $cleaned : trim($name);
     }
 
     /**
