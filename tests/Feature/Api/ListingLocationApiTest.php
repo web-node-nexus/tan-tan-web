@@ -88,6 +88,9 @@ class ListingLocationApiTest extends TestCase
         ]);
 
         config(['services.google.maps_key' => '']);
+        Http::fake([
+            'nominatim.openstreetmap.org/*' => Http::response(['error' => 'disabled'], 500),
+        ]);
 
         $this->getJson('/api/v1/areas?city_id='.$city->id)
             ->assertOk()
@@ -114,9 +117,12 @@ class ListingLocationApiTest extends TestCase
                 'results' => [[
                     'place_id' => 'place-hazratganj',
                     'geometry' => ['location' => ['lat' => 26.8508, 'lng' => 80.9462]],
+                    'formatted_address' => 'Hazratganj, Lucknow, Uttar Pradesh 226001, India',
                     'address_components' => [
                         ['long_name' => 'Hazratganj', 'types' => ['sublocality_level_1', 'political']],
                         ['long_name' => 'Lucknow', 'types' => ['locality', 'political']],
+                        ['long_name' => 'Uttar Pradesh', 'types' => ['administrative_area_level_1', 'political']],
+                        ['long_name' => '226001', 'types' => ['postal_code']],
                     ],
                 ]],
             ]),
@@ -125,7 +131,11 @@ class ListingLocationApiTest extends TestCase
         $this->getJson('/api/v1/places/reverse?lat=26.85&lng=80.95')
             ->assertOk()
             ->assertJsonPath('data.name', 'Hazratganj')
+            ->assertJsonPath('data.area_name', 'Hazratganj')
             ->assertJsonPath('data.city_id', $city->id)
+            ->assertJsonPath('data.city_name', 'Lucknow')
+            ->assertJsonPath('data.state', 'Uttar Pradesh')
+            ->assertJsonPath('data.postal_code', '226001')
             ->assertJsonPath('data.latitude', 26.85)
             ->assertJsonPath('data.longitude', 80.95);
 
