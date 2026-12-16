@@ -9,16 +9,23 @@ use App\Models\Conversation;
 use App\Models\Listing;
 use App\Models\Message;
 use App\Models\Offer;
+use App\Models\PushToken;
 use App\Models\User;
+use App\Models\UserAlert;
 use App\Models\UserBlock;
+use App\Services\Push\ExpoPushService;
 use App\Services\Search\SavedSearchAlertService;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
+use Throwable;
 
 final class ChatService
 {
+    public function __construct(private readonly ExpoPushService $push) {}
+
     public function start(User $buyer, Listing $listing, ?string $firstMessage = null): Conversation
     {
         if ($listing->status !== 'active') {
@@ -140,8 +147,40 @@ final class ChatService
 
         // Never block HTTP chat on realtime.
         $this->safeBroadcast(new MessageSent($message));
+        $this->notifyRecipient($conversation, $sender, $message, $otherId);
 
         return $message;
+    }
+
+    private function notifyRecipient(Conversation $conversation, User $sender, Message $message, int $recipientId): void
+    {
+        try {
+            $title = $sender->name ?: 'New message';
+            $body = Str::limit((string) $message->body, 140);
+
+            UserAlert::query()->create([
+                'user_id' => $recipientId,
+                'kind' => 'chat',
+                'dedupe' => 'chat-'.$message->id,
+                'listing_id' => $conversation->listing_id,
+                'title' => $title,
+                'body' => $body,
+            ]);
+
+            $this->push->sendToTokens(
+                PushToken::query()->where('user_id', $recipientId)->pluck('token'),
+                $title,
+                $body,
+                [
+                    'type' => 'chat',
+                    'conversation_id' => $conversation->id,
+                    'listing_id' => $conversation->listing_id,
+                    'message_id' => $message->id,
+                ],
+            );
+        } catch (Throwable) {
+            // Chat must succeed even if push/alert fails.
+        }
     }
 
     public function typing(Conversation $conversation, User $user): void

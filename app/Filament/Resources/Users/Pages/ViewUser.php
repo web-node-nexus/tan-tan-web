@@ -14,6 +14,7 @@ class ViewUser extends ViewRecord
     protected function getHeaderActions(): array
     {
         return [
+            UserModeration::sendPush(),
             UserModeration::toggleVerified(),
             UserModeration::ban(),
             UserModeration::unban(),

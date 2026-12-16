@@ -3,9 +3,11 @@
 namespace App\Filament\Support;
 
 use App\Models\User;
+use App\Services\Push\ExpoPushService;
 use Filament\Actions\Action;
 use Filament\Actions\BulkAction;
 use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Notifications\Notification;
 use Filament\Support\Icons\Heroicon;
@@ -49,6 +51,63 @@ class UserModeration
             ->action(function (User $record, array $data): void {
                 self::applyUnban($record, (bool) $data['restore_listings']);
                 Notification::make()->success()->title($record->name.' reinstated')->send();
+            });
+    }
+
+    public static function sendPush(): Action
+    {
+        return Action::make('sendPush')
+            ->label('Send push')
+            ->icon(Heroicon::OutlinedBellAlert)
+            ->color('info')
+            ->modalHeading(fn (User $record): string => 'Notify '.$record->name)
+            ->modalSubmitActionLabel('Send')
+            ->schema([
+                TextInput::make('title')->required()->maxLength(80),
+                Textarea::make('body')->required()->rows(4)->maxLength(240),
+            ])
+            ->action(function (User $record, array $data): void {
+                $sent = app(ExpoPushService::class)->notifyUser(
+                    $record,
+                    (string) $data['title'],
+                    (string) $data['body'],
+                    ['type' => 'admin'],
+                    kind: 'admin',
+                );
+                Notification::make()
+                    ->success()
+                    ->title($sent > 0 ? 'Push sent' : 'Saved in-app alert')
+                    ->body($sent > 0
+                        ? $sent.' device'.($sent === 1 ? '' : 's')
+                        : 'User has no registered push token yet.')
+                    ->send();
+            });
+    }
+
+    public static function bulkSendPush(): BulkAction
+    {
+        return BulkAction::make('bulkSendPush')
+            ->label('Send push')
+            ->icon(Heroicon::OutlinedBellAlert)
+            ->color('info')
+            ->schema([
+                TextInput::make('title')->required()->maxLength(80),
+                Textarea::make('body')->required()->rows(4)->maxLength(240),
+            ])
+            ->deselectRecordsAfterCompletion()
+            ->action(function (Collection $records, array $data): void {
+                $sent = app(ExpoPushService::class)->notifyUsers(
+                    $records->modelKeys(),
+                    (string) $data['title'],
+                    (string) $data['body'],
+                    ['type' => 'admin'],
+                    kind: 'admin',
+                );
+                Notification::make()
+                    ->success()
+                    ->title('Push sent')
+                    ->body($sent.' device'.($sent === 1 ? '' : 's').' · '.$records->count().' users')
+                    ->send();
             });
     }
 

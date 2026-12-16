@@ -4,19 +4,20 @@ namespace App\Services\Search;
 
 use App\Models\Category;
 use App\Models\Listing;
-use App\Models\PushToken;
 use App\Models\RecentlyViewed;
 use App\Models\SavedSearch;
 use App\Models\SellerFollow;
 use App\Models\User;
 use App\Models\UserAlert;
+use App\Services\Push\ExpoPushService;
 use App\Support\SearchText;
-use Illuminate\Support\Facades\Http;
-use Throwable;
 
 final class SavedSearchAlertService
 {
-    public function __construct(private readonly SearchText $text) {}
+    public function __construct(
+        private readonly SearchText $text,
+        private readonly ExpoPushService $push,
+    ) {}
 
     public function notifyMatches(Listing $listing): void
     {
@@ -122,7 +123,7 @@ final class SavedSearchAlertService
         );
 
         if ($alert->wasRecentlyCreated) {
-            $this->push($userId, $alert->title, $alert->body, $listing->id);
+            $this->sendPush($userId, $alert->title, $alert->body, $listing->id);
         }
     }
 
@@ -210,22 +211,14 @@ final class SavedSearchAlertService
         return true;
     }
 
-    private function push(int $userId, string $title, string $body, int $listingId): void
+    private function sendPush(int $userId, string $title, string $body, int $listingId): void
     {
-        $tokens = PushToken::query()->where('user_id', $userId)->pluck('token');
-        if ($tokens->isEmpty()) {
-            return;
-        }
-
-        try {
-            Http::timeout(8)->post('https://exp.host/--/api/v2/push/send', $tokens->map(fn (string $token): array => [
-                'to' => $token,
-                'title' => $title,
-                'body' => $body,
-                'data' => ['listing_id' => $listingId],
-            ])->values()->all());
-        } catch (Throwable) {
-            // The in-app alert is already stored.
-        }
+        $this->push->notifyUser(
+            $userId,
+            $title,
+            $body,
+            ['type' => 'listing', 'listing_id' => $listingId],
+            kind: null,
+        );
     }
 }

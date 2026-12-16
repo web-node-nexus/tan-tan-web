@@ -295,6 +295,7 @@ class UserResource extends Resource
                 ActionGroup::make([
                     ViewAction::make(),
                     EditAction::make(),
+                    UserModeration::sendPush(),
                     UserModeration::toggleVerified(),
                     UserModeration::ban(),
                     UserModeration::unban(),
@@ -304,6 +305,7 @@ class UserResource extends Resource
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
+                    UserModeration::bulkSendPush(),
                     UserModeration::bulkVerify(),
                     UserModeration::bulkBan(),
                     CsvExport::bulkAction('users', self::csvColumns()),
